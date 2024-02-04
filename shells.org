@@ -1,0 +1,20 @@
+** Shells
+*** Bash
+https://github.com/bahamas10/bash-style-guide
+[[https://stackoverflow.com/questions/5917576/][line length sorting]]
+
+#+begin_src bash
+cat testfile | awk '{ print length, $0 }' | sort -n | cut -d" " -f2-
+#+end_src
+
+:redired_stderr:
+cmd 2> filename     # stderr to filename
+cmd > filename 2>&1 # stdout to file, stderr to where stdout goes
+cmd 2>&1 > filename # stdout to copy of stdout, stdout to filename
+
+:END:
+
+
+*** Nushell
+https://www.nushell.sh/book/
+

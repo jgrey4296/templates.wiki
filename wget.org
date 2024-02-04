@@ -1,0 +1,7 @@
+** Wget
+https://www.networkinghowtos.com/howto/change-the-user-agent-in-wget/
+https://www.networkinghowtos.com/howto/common-user-agent-list/
+
+wget --user-agent="Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)"
+wget --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:53.0) Gecko/20100101 Firefox/53.0"
+

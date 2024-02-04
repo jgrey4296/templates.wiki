@@ -1,0 +1,159 @@
+** Text
+*** Wordnet
+    `wn`
+
+    #+begin_src bash
+    # For Nouns
+    -hypen		Hypernyms
+    -hypon, -treen	Hyponyms & Hyponym Tree
+    -synsn		Synonyms (ordered by estimated frequency)
+    -derin		Derived Forms
+    -famln		Familiarity & Polysemy Count
+    -coorn		Coordinate Terms (sisters)
+    -grepn		List of Compound Words
+    -over		Overview of Senses
+    #+end_src
+
+    #+begin_src bash
+    # For verbs
+    -hypev		Hypernyms
+    -hypov, -treev	Hyponyms & Hyponym Tree
+    -synsv		Synonyms (ordered by estimated frequency)
+    -deriv		Derived Forms
+    -famlv		Familiarity & Polysemy Count
+    -framv		Verb Frames
+    -coorv		Coordinate Terms (sisters)
+    -simsv		Synonyms (grouped by similarity of meaning)
+    -grepv		List of Compound Words
+    -over		Overview of Senses
+    #+end_src
+
+    #+begin_src bash
+    # Adjectives
+    -antsa		Antonyms
+    -synsa		Synonyms (ordered by estimated frequency)
+    -attra		Attributes
+    -deria		Derived Forms
+    -domna		Domain
+    -famla		Familiarity & Polysemy Count
+    -grepa		List of Compound Words
+    -over		Overview of Senses
+    #+end_src
+
+    #+begin_src bash
+    # Adverbs
+    -antsr		Antonyms
+    -synsr		Synonyms (ordered by estimated frequency)
+    -pertr		Pertainyms
+    -famlr		Familiarity & Polysemy Count
+    -grepr		List of Compound Words
+    -over		Overview of Senses
+    #+end_src
+
+*** Github Pages / Jekyll                       :web:
+https://docs.github.com/en/pages
+https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
+https://jekyllrb.com/docs/
+http://jmcglone.com/guides/github-pages/
+https://jekyllrb.com/docs/posts/
+https://simpleit.rocks/ruby/jekyll/jekyll-basic-concepts/
+
+*** Markdown
+https://help.github.com/articles/markdown-basics/
+
+*** RST / Sphinx
+https://www.sphinx-doc.org/en/master/contents.html
+https://restructuredtext.readthedocs.io/en/latest/
+
+*** Latex
+**** tlmgr
+to call bibtex, specify *local* aux file
+
+for installing packages, use --usermode after tlmgr init-usertree
+:outdated_l3_layer:
+https://tex.stackexchange.com/questions/586467/
+
+sudo fmtutil-sys --all
+:END:
+
+for fonts install collection-fontsrecommended
+for russian: cyrillic, hyphen-russian, babel-russian, fontspec, collection-langcyrillic
+
+
+kpsewhich for searching latex path
+https://www.overleaf.com/learn/latex/Articles/An_introduction_to_Kpathsea_and_how_TeX_engines_search_for_files
+
+**** texdoc
+https://tex.stackexchange.com/questions/297004/
+tlmgr option docfiles 1
+tlmgr install --reinstall $(tlmgr list --only-installed | sed -E 's/i (.*):.*$/\1/')
+
+**** Installing fonts
+https://tug.org/fonts/fontinstall.html#fndb
+
+https://design.tutsplus.com/articles/different-font-file-types-explained-ott-ttf-woff--cms-39047
+https://fontsarena.com/blog/font-formats-and-use/
+https://creativemarket.com/blog/the-missing-guide-to-font-formats
+
+OTF/TTF and WOFF are most supported.
+
+
+
+mktexlsr
+updmap
+fmtutil
+**** Xetex
+https://www.tug.org/xetex/
+
+replace `babel` with `polyglossia`
+replace `lmodern` with `fontspec`
+replace `fancyhdr` with `scrlayer-scrpage`
+use `microtype`
+
+
+remove `inputenc`
+remove `fontenc`
+
+**** Lualatex
+http://www.luatex.org/
+
+*** Pandoc
+#+NAME: text to pdf generation
+#+begin_src bash :results value
+pandoc ? -o output.pdf
+#+end_src
+
+*** Markdown html export
+Add a local file to `markdown-css-paths`,
+can use npm package `generate-github-markdown-css` as a start
+
+*** [[https://difftastic.wilfred.me.uk/introduction.html][Difftastic]]
+
+*** Awk
+#+begin_src bash
+# Getting subgroups
+awk 'match($0, /HREF="(.+?)"/, a) {print a[1]}'
+
+# checking length
+awk 'length < 10 {print $0}'
+
+# in place editing and printing at end of file
+gawk -i inplace '/if __name__ / {print "##-- ifmain" } {print $0} ENDFILE {print "##-- end ifmain"}'
+#+end_src awk
+
+*** Sed
+extended regexs:
+sed -E 's/ / /'
+
+groups and subselection:
+echo "a test blah" | sed -n -E 's/a (.+) blah/\1/p'
+
+Filter lines with:
+'/pattern/d'
+
+Print Matching lines with:
+'/pattern/p'
+
+case Invariant:
+'/pattern/I'
+

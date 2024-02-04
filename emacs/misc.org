@@ -1,0 +1,29 @@
+** Emacs
+https://orgmode.org/manual/Exporting.html
+https://emacs.stackexchange.com/questions/10392
+https://stackoverflow.com/questions/22072773/
+https://emacs.stackexchange.com/questions/55654/
+https://www.gnu.org/software/emacs/manual/html_node/elisp/Building-Emacs.html
+
+:linux-fn-keys:
+Change this to 0:
+/sys/module/hid_apple/parameters/fnmode
+:END:
+
+
+#+begin_src bash
+emacs
+--batch # no init/ early-init
+[file]
+--script [file]
+-f [func]
+#+end_src
+
+#+RESULTS:
+
+#+begin_src bash
+emacs --batch /Volumes/documents/github/__configs/packages/ox-html-jg/tests/example.org  --script /Volumes/documents/github/__configs/packages/ox-html-jg/batch-run.el -f org-html-jg-export-to-html
+#+end_src
+
+#+RESULTS:
+

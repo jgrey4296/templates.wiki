@@ -1,0 +1,9 @@
+# Thing at Point
+forward-{op}
+beginning-{op}
+end-{op}
+
+then calling (thing-at-point 'op)
+(forward-thing 'thing)
+(beginning-of-thing 'thing)
+(end-of-thing 'thing)

@@ -1,0 +1,121 @@
+** Pdf and Images
+*** Exiftool
+https://exiftool.org/
+
+import exif
+with open(file, 'rb') as f:
+data = exif.Image(f)
+
+then delete the user_comment, set it,
+and write to a file using data.get_file()
+
+*** Image Pdf calls
+#+NAME: image to pdf generation
+#+begin_src bash :results value
+convert ? -alpha off ./temp/`?`
+mogrify -orient bottom-left ?
+img2pdf --output `?`.pdf --pagesize A4 --auto-orient ?
+pdftk * cat output diagrams.pdf
+#+end_src
+
+*** pdftotext
+#+begin_src bash :results output
+pdftotext [options] <PDF-file> [<text-file>]
+#+end_src
+
+*** Pdf Metadata
+#+begin_src bash
+exiftool file.pdf
+
+# or:
+pdftk file.pdf dump_data_utf8 > file.info
+# edit
+pdftk file.pdf update_info_utf8 file.info output file2.pdf
+#+end_src
+
+# From https://askubuntu.com/questions/1264322
+#+begin_src bash
+# For Creating Bookmarks/TOC in pdfs:
+# BookmarkBegin
+# BookmarkTitle:
+# BookmarkLevel: 1
+# BookmarkPageNumber:
+pdftk ? dump_data > info.txt
+# -- Add bookmarks
+pdftk ? update_info info.txt output updated.pdf
+#+end_src
+
+pdftk ? attach_files
+pdftk ? dump_data_annots
+
+pdftk ? update_info ./info output out3.pdf
+InfoBegin
+InfoKey: JGData
+InfoValue: Blah,Blee
+
+*** Tesseract
+https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html
+
+*** ffmpeg
+https://ffmpeg.org/
+
+#+begin_bash
+# convert wav to mp3:
+ffmpeg -i input.wav -vn -ar 44100 -ac 2 -b:a 192k output.mp3
+#+end_bash
+-i : set input
+-vn : no video
+-ar : audio rate
+-ac : audio channels
+-b:a : bitrate
+
+from https://superuser.com/questions/384073
+#+begin_bash
+# ffmpeg -i <INPUT FILE> -ss 10 -f image2 -r 25 <OUTPUT FILE>
+#+end_bash
+-i <INPUT FILE> Specifies the input file. E.g. movie.mp4.
+-ss <TIME> Specifies time position in seconds. "hh:mm:ss[.xxx]" is also supported.
+-f image2 Force/Set format.
+-r 25 Set frame rate (in Hz. Can either be a fraction or a number, default = 25).
+<OUTPUT FILE> Set output file. E.g. image1.jpg.
+
+https://stackoverflow.com/questions/10957412
+
+*** imagemagick
+https://imagemagick.org/script/command-line-tools.php
+#+begin_bash options
+magick animate   :: animate images when in x11
+magick compare   :: differences between images
+magick composite :: overlap images
+magick conjure   :: scripting language interpreter
+magick convert   :: between different formats
+magick display   :: display image when in x11
+magick identify  :: get format data
+magick import    :: screenshot x11
+magick mogrify   :: destructively modify
+magick montage   :: combine without overlapping
+magick stream    :: pixels at a time
+
+#+end_bash
+
+*** pdfimages
+
+pdfimages version 4.04 [www.xpdfreader.com]
+Copyright 1996-2022 Glyph & Cog, LLC
+Usage: pdfimages [options] <PDF-file> <image-root>
+  -f <int>         : first page to convert
+  -l <int>         : last page to convert
+  -j               : write JPEG images as JPEG files
+  -raw             : write raw data in PDF-native formats
+  -list            : write information to stdout for each image
+  -opw <string>    : owner password (for encrypted files)
+  -upw <string>    : user password (for encrypted files)
+  -verbose         : print per-page status information
+  -q               : don't print any messages or errors
+  -cfg <string>    : configuration file to use in place of .xpdfrc
+  -v               : print copyright and version info
+  -h               : print usage information
+  -help            : print usage information
+  --help           : print usage information
+  -?               : print usage information
+
