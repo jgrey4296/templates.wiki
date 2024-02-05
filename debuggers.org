@@ -1,4 +1,5 @@
 * Debuggers
+https://nick-otter.github.io/kernel/2020/11/25/how-to-debug-crashes-and-segfaults/
 ** ADB
 Tablet will periodically de-authorize adb,
 so re-pair with `adb pair`
@@ -61,6 +62,7 @@ https://os.phil-opp.com/set-up-gdb/
 -   GDB does not implement type inference for generics. In order to call generic functions or otherwise refer to generic items, you will have to specify the type parameters manually.
 -  GDB currently uses the C++ demangler for Rust. In most cases this does not cause any problems. However, in an expression context, completing a generic function name will give syntactically invalid results. This happens because Rust requires the ‘::’ operator between the function name and its generic arguments. For example, GDB might provide a completion like crate::f<u32>, where the parser would require crate::f::<u32>.
 -  As of this writing, the Rust compiler (version 1.8) has a few holes in the debugging information it generates. These holes prevent certain features from being implemented by GDB: Method calls cannot be made via traits. Operator overloading is not implemented. When debugging in a monomorphized function, you cannot use the generic type names. The type Self is not available. use statements are not available, so some names may not be available in the crate.
+https://kb.iu.edu/d/aqsy
 ** LLDB
 https://lldb.llvm.org/
 ** RealGUD
