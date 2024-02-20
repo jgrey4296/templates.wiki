@@ -1,5 +1,11 @@
-** Shells
-*** Bash
+#+title: Shells
+* toc :toc:
+- [[#main][Main]]
+  - [[#bash][Bash]]
+  - [[#nushell][Nushell]]
+
+* Main
+** Bash
 https://github.com/bahamas10/bash-style-guide
 [[https://stackoverflow.com/questions/5917576/][line length sorting]]
 
@@ -15,6 +21,5 @@ cmd 2>&1 > filename # stdout to copy of stdout, stdout to filename
 :END:
 
 
-*** Nushell
+** Nushell
 https://www.nushell.sh/book/
-

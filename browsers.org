@@ -1,0 +1,17 @@
+#+TITLE: Browsers
+
+* Overview
+
+* Main
+
+** FireFox
+
+** Tor
+https://justhackerthings.com/post/using-tor-from-the-command-line/
+torsocks
+
+** DuckDuckGo
+
+ddgr --np -x --site lego.com pdf filetype:pdf
+
+* Links

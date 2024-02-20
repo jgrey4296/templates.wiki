@@ -1,91 +1,31 @@
 #+title: Build Systems
 
-* Overview
+* Overview :toc:
+- [[#main][Main]]
+  - [[#c][C]]
+  - [[#elixir--erlang][Elixir / Erlang]]
+  - [[#javascript][Javascript]]
+  - [[#jvm][JVM]]
+  - [[#lisp][Lisp]]
+  - [[#ocaml--coq][Ocaml / Coq]]
+  - [[#python][Python]]
+  - [[#ruby][Ruby]]
+  - [[#rust][Rust]]
+- [[#misc][Misc]]
+  - [[#compiling-aseprite-from-source][Compiling Aseprite from source]]
+  - [[#cookiecutter][Cookiecutter]]
+  - [[#meson][Meson]]
+  - [[#nix][Nix]]
+- [[#links][Links]]
 
 * Main
-** Cargo                                        :rust:
-https://doc.rust-lang.org/cargo/
-https://stackoverflow.com/questions/37586216/step-by-step-interactive-debugger-for-rust
-
-remove ~/.cargo/packages.cache if it locks
-https://github.com/rust-lang/cargo/issues/9742
-
-** rustup                                       :rust:
-https://rust-lang.github.io/rustup/
-
-#+begin_src bash
-rustup component add rustfmt-preview rustfix clippy rust-analyzer rust-gdb
-#+end_src
-
-** Compiling Aseprite from source               :asprite:
-  Follow the instructions to install google depot_tools, then skia.
-  The missing instruction is to *unset python3 and anaconda in the path*
-  as depot_tools, and the setup script for skia uses *python 2*.
-  after that, compilation is straight forward, making sure to target the
-  OSX version you are actually on.
-
-** Conda                                        :python:
-https://conda.io/projects/conda/en/latest/user-guide/index.html
-
-** Doom                                         :emacs:
-https://github.com/doomemacs/doomemacs/blob/master/docs/index.org
-
-** Emacs Straight Recipes                       :emacs:
-https://github.com/radian-software/straight.el#the-recipe-format
-
-#+begin_src elisp
-;; Disable Byte Compilation
-(package! a-package :recipe (:build (:not compile)))
-;; Or disable byte compilation with
-;; -*- no-byte-compile: t; -*-
-
-;; Specify a local repo
-(package! a-package :recipe (:local-repo "~/.doom.d/packages/a-package"))
-
-#+end_src
-
-** Gradle                                       :java:
-https://docs.gradle.org/current/userguide/userguide.html
-https://docs.gradle.org/current/kotlin-dsl/index.html
-
-*** Startup
-**** gradle.properties
-https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties
-**** init.gradle.kts
-**** settings.gradle.kts
-creates Settings objects.
-
-adds libraries to build script classpath,
-defines which builds are participating.
-instantiates Project instances.
-**** build.gradle.kts
-evals task registration to build task hierarchy.
-
-hooks:
-gradle.beforeProject {}
-gradle.afterProject {}
-tasks.whenTaskAdded {}
-
-https://docs.gradle.org/current/kotlin-dsl/gradle/org.gradle.api/-task/index.html
-https://docs.gradle.org/current/kotlin-dsl/gradle/org.gradle.api/-project/index.html
-
-**** build.gradle.kts
-task actions (doFirst, doLast..)
-
-*** buildSrc
-https://docs.gradle.org/current/userguide/organizing_gradle_projects.html#sec:build_sources
-
-allows extraction of build logic into plugins.
-is essentially a subproject, so use a buildSrc/build.gradle.kts
-
-** Make                                         :cli:
+** C
+*** Make                                          :cli:
 https://www.gnu.org/software/make/manual/make.html
 https://www.gnu.org/software/automake/manual/automake.html#Autotools-Introduction
 
-** Mix                                          :elixir:
-https://hexdocs.pm/mix/Mix.html
-https://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html
-** ASDF                                          :elixir:erlang:
+** Elixir / Erlang
+*** ASDF                                          :elixir:erlang:
 vms: https://github.com/asdf-vm/asdf
 
 https://samuelmullen.com/articles/customizing_elixirs_iex
@@ -103,26 +43,19 @@ Node.connect :"node@192.168.1.15"
 Node.list
 #+end_src
 
-** Pip                                          :python:
-https://pip.pypa.io/en/stable/
+*** Mix                                           :elixir:
+https://hexdocs.pm/mix/Mix.html
+https://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html
 
-** Poetry                                       :python:
-https://python-poetry.org/docs/master/
-
-** Rebar                                        :erlang:
+*** Rebar                                        :erlang:
 https://rebar3.org/docs/
 
-** RubyGems                                     :ruby:
-https://guides.rubygems.org/
-
-** Scons                                        :python:
-https://scons.org/doc/production/HTML/scons-user.html
-
-** Grunt
+** Javascript
+*** Grunt
 https://gruntjs.com/getting-started
 http://adrianmejia.com/blog/2014/10/07/grunt-js-tutorial-from-beginner-to-ninja/
 
-*** tasks
+**** tasks
 grunt.registerTask(name,description,function);
 grunt.registerTask(name,[taskNames]);
 
@@ -141,7 +74,7 @@ this.requires([taksNames]);
 this.name() -> name of the task;
 this.args();
 
-*** Plugins:
+**** Plugins:
 to install a plugin:
 npm install grunt-contrib-**** --save-dev
 
@@ -157,18 +90,45 @@ concat
 connect
 concurrent
 
-** Meson
-https://mesonbuild.com/
+** JVM
+*** Ant
+https://ant.apache.org/manual/index.html
 
-** Nix
-https://nixos.org/manual/nix/stable/introduction.html
+*** Gradle                                        :java:
+https://docs.gradle.org/current/userguide/userguide.html
+https://docs.gradle.org/current/kotlin-dsl/index.html
 
-** Opam
-https://opam.ocaml.org/
+**** Startup
+***** gradle.properties
+https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties
+***** init.gradle.kts
+***** settings.gradle.kts
+creates Settings objects.
 
-** cookiecutter
-https://cookiecutter.readthedocs.io/en/2.2.3/README.html
-** keytool                                      :android:java:
+adds libraries to build script classpath,
+defines which builds are participating.
+instantiates Project instances.
+***** build.gradle.kts
+evals task registration to build task hierarchy.
+
+hooks:
+gradle.beforeProject {}
+gradle.afterProject {}
+tasks.whenTaskAdded {}
+
+https://docs.gradle.org/current/kotlin-dsl/gradle/org.gradle.api/-task/index.html
+https://docs.gradle.org/current/kotlin-dsl/gradle/org.gradle.api/-project/index.html
+
+***** build.gradle.kts
+task actions (doFirst, doLast..)
+
+**** buildSrc
+https://docs.gradle.org/current/userguide/organizing_gradle_projects.html#sec:build_sources
+
+allows extraction of build logic into plugins.
+is essentially a subproject, so use a buildSrc/build.gradle.kts
+
+*** Keytool                                       :android:java:
 for creating keystores to deploy on android
 #+begin_src bash
 keytool
@@ -183,14 +143,18 @@ keytool
 -deststoretype pkcs12
 #+end_src
 
-** sdkmanager                                   :android:java:
+*** Sdkman!
+https://sdkman.io/
+may need to activate in a subshell
+
+*** Sdkmanager                                    :android:java:
 https://developer.android.com/tools/sdkmanager
 management of different jdks and android sdk's
 
-*** Linux Install
+**** Linux Install
 install straight from above link
 
-*** Mac Install
+**** Mac Install
 on mac, bootstrap with:
 brew install --cask android-studio
 brew install --cask android-commandlinetools
@@ -198,9 +162,76 @@ then use that sdkmanager to install actual sdks etc in $android_home
 add installed java versions using jenv,
 activate as necessary
 
-** sdkman!
-https://sdkman.io/
-may need to activate in a subshell
+** Lisp
+*** Doom                                          :emacs:
+https://github.com/doomemacs/doomemacs/blob/master/docs/index.org
+
+*** Emacs Straight Recipes                        :emacs:
+https://github.com/radian-software/straight.el#the-recipe-format
+
+#+begin_src elisp
+;; Disable Byte Compilation
+(package! a-package :recipe (:build (:not compile)))
+;; Or disable byte compilation with
+;; -*- no-byte-compile: t; -*-
+
+;; Specify a local repo
+(package! a-package :recipe (:local-repo "~/.doom.d/packages/a-package"))
+
+#+end_src
+
+** Ocaml / Coq
+*** Opam
+https://opam.ocaml.org/
+** Python
+*** Conda                                         :python:
+https://conda.io/projects/conda/en/latest/user-guide/index.html
+*** Mamba
+https://mamba.readthedocs.io/en/latest/index.html
+*** Pip                                           :python:
+https://pip.pypa.io/en/stable/
+
+*** Poetry                                        :python:
+https://python-poetry.org/docs/master/
+
+*** Scons                                         :python:
+https://scons.org/doc/production/HTML/scons-user.html
+
+** Ruby
+*** RubyGems                                      :ruby:
+https://guides.rubygems.org/
+
+** Rust
+*** Cargo                                         :rust:
+https://doc.rust-lang.org/cargo/
+https://stackoverflow.com/questions/37586216/step-by-step-interactive-debugger-for-rust
+
+remove ~/.cargo/packages.cache if it locks
+https://github.com/rust-lang/cargo/issues/9742
+
+*** rustup                                        :rust:
+https://rust-lang.github.io/rustup/
+
+#+begin_src bash
+rustup component add rustfmt-preview rustfix clippy rust-analyzer rust-gdb
+#+end_src
+
+* Misc
+** Compiling Aseprite from source               :asprite:
+  Follow the instructions to install google depot_tools, then skia.
+  The missing instruction is to *unset python3 and anaconda in the path*
+  as depot_tools, and the setup script for skia uses *python 2*.
+  after that, compilation is straight forward, making sure to target the
+  OSX version you are actually on.
+
+** Cookiecutter
+https://cookiecutter.readthedocs.io/en/2.2.3/README.html
+
+** Meson
+https://mesonbuild.com/
+
+** Nix
+https://nixos.org/manual/nix/stable/introduction.html
+
 
 * Links
-

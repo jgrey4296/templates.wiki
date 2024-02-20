@@ -1,5 +1,17 @@
-** XML
-*** XPath                                       :query_language:
+#+title: XML
+* toc :toc:
+- [[#main][Main]]
+  - [[#xpath][XPath]]
+  - [[#xidel][xidel]]
+  - [[#xml-starlet][XML Starlet]]
+  - [[#trang][Trang]]
+  - [[#xsdata-plantuml][xsdata plantuml]]
+  - [[#saxon][Saxon]]
+  - [[#xmllint][xmllint]]
+  - [[#xmltwig][XML::Twig]]
+
+* Main
+** XPath                                        :query_language:
 #+NAME: Example Code
 #+begin_src xpath :results output
 # display the last names of all people in the doc
@@ -39,13 +51,13 @@ self / .
 
 #+end_src
 
-*** [[https://www.videlibri.de/xidel.html][xidel]]                                       :cli:query:
+** [[https://www.videlibri.de/xidel.html][xidel]]                                        :cli:query:
 #+begin_src bash
 # Extracts between table and footer
 xidel -s --output-format=xml --xpath "//table/following-sibling::*[//*[@id='printfooter']/preceding::node()]" `?`
 #+end_src
 
-*** [[http://xmlstar.sourceforge.net/][XML Starlet]]
+** [[http://xmlstar.sourceforge.net/][XML Starlet]]
 #+NAME: commands
 #+begin_src bash :results output
 xml
@@ -82,7 +94,7 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** element / structure
+*** element / structure
 :usage:
 XMLStarlet Toolkit: Display element structure of XML document
 Usage: xml el [<options>] <xml-file>
@@ -98,7 +110,7 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** select
+*** select
 :usage:
 Usage: xml sel <global-options> {<template>} [ <xml-file> ... ]
 where
@@ -154,7 +166,7 @@ xml sel -t -c "xpath0" -m "xpath1" -m "xpath2" -v "xpath3" \
         -t -m "xpath4" -c "xpath5"
 :END:
 
-**** edit
+*** edit
 :usage:
 XMLStarlet Toolkit: Edit XML document(s)
 Usage: xml ed <global-options> {<action>} [ <xml-file-or-uri> ... ]
@@ -189,7 +201,7 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** transform
+*** transform
 :usage:
 xml tr
 XMLStarlet Toolkit: Transform XML document(s) using XSLT
@@ -218,7 +230,7 @@ Current implementation uses libxslt from GNOME codebase as XSLT processor
 (see http://xmlsoft.org/ for more details)
 :END:
 
-**** validate
+*** validate
 :usage:
 xml val
 XMLStarlet Toolkit: Validate XML document(s)
@@ -243,7 +255,7 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** format
+*** format
 :usage:
 XMLStarlet Toolkit: Format XML document
 Usage: xml fo [<options>] <xml-file>
@@ -264,7 +276,7 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** canonic
+*** canonic
 :usage:
 XMLStarlet Toolkit: XML canonicalization
 Usage: xml c14n <mode> <xml-file> [<xpath-file>] [<inclusive-ns-list>]
@@ -292,13 +304,13 @@ XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
 :END:
 
-**** list directory : ls
-**** (un)escape
+*** list directory : ls
+*** (un)escape
 :usage:
 feed strings in
 :END:
 
-**** examples
+*** examples
 #+begin_src bash
 # query, -I(indenting output), -t(template:) -f(file name) -n(new line) -m(match xpath) //Trait -c(copy xpath) . -n -b(break nesting) file
 xml sel -I -t -f -n -m //Trait -c . -n -b ./facade_messy.xml
@@ -317,17 +329,17 @@ xml val -e -d ./test.dtd ./mytest.xml
 xml val -e -s ./test.xsd ./mytest.xml
 #+end_src
 
-*** [[https://relaxng.org/jclark/trang-manual.html][Trang]]                                       :schema:
+** [[https://relaxng.org/jclark/trang-manual.html][Trang]]                                        :schema:
 trang [input.xmls] output.xsd
 
-*** [[https://github.com/tefra/xsdata-plantuml][xsdata plantuml]]
+** [[https://github.com/tefra/xsdata-plantuml][xsdata plantuml]]
 xsdata samples/order.xsd --output plantuml --package uml_gen
 
-*** [[http://saxon.sourceforge.net/][Saxon]]
+** [[http://saxon.sourceforge.net/][Saxon]]
 
-*** xmllint
+** xmllint
 
-*** XML::Twig
+** XML::Twig
 
 https://www.systutorials.com/docs/linux/man/1-xml_split/
 https://www.systutorials.com/docs/linux/man/1-xml_grep/
@@ -338,5 +350,3 @@ xml_grep --nb_results 4 --pretty_print indented --cond "//www/author[@string=~ /
 xml_grep --nb_results 4 --pretty_print indented --root //www --root //inproceedings --cond pages ./dblp-2023-10-01-06.xml > results.xml
 xml_grep --nb_results 4 --pretty_print indented --root "/*/*" --cond "author[string()=~/^Seb/]" ./dblp-2023-10-01-06.xml > results.xml
 #+end_src
-
-

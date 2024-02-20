@@ -1,5 +1,206 @@
-** Text
-*** Wordnet
+#+title: Text Formats and processors
+* toc :toc:
+- [[#main][Main]]
+  - [[#awk][Awk]]
+  - [[#bibtex][Bibtex]]
+  - [[#difftastic][Difftastic]]
+  - [[#github-pages--jekyll][Github Pages / Jekyll]]
+  - [[#latex][Latex]]
+  - [[#markdown][Markdown]]
+  - [[#pandoc][Pandoc]]
+  - [[#rst--sphinx][RST / Sphinx]]
+  - [[#sed][Sed]]
+  - [[#wordnet][Wordnet]]
+
+* Main
+** Awk
+https://en.m.wikibooks.org/wiki/An_Awk_Primer/Awk_Command-Line_Examples
+
+#+begin_src bash
+# Getting subgroups
+awk 'match($0, /HREF="(.+?)"/, a) {print a[1]}'
+
+# checking length
+awk 'length < 10 {print $0}'
+
+# in place editing and printing at end of file
+gawk -i inplace '/if __name__ / {print "##-- ifmain" } {print $0} ENDFILE {print "##-- end ifmain"}'
+#+end_src awk
+
+** Bibtex
+*** bibtex2html
+http://www.lri.fr/~filliatr/bibtex2html/
+#+NAME:
+#+begin_src text :results output
+Usage: bibtex2html <options> [filename]
+  -s style   BibTeX style (plain, alpha, ...)
+  -c command BibTeX command (otherwise bibtex is searched in your path)
+  -d         sort by date
+  -a         sort as BibTeX (usually by author)
+  -u         unsorted i.e. same order as in .bib file (default)
+  -r         reverse the sort
+  -revkeys   entries numbered in reverse order
+  -t title   title of the HTML file (default is the filename)
+  -bg color  background color of the HTML file (default is none)
+  -css file  specify a style sheet file
+  -o file    redirect the output
+  -header    additional header in the HTML file
+  -footer    additional footer in the HTML file
+  -i         ignore BibTeX errors
+  -both      produce versions with and without abstracts
+  -multiple  produce one file per entry
+  -single    produce a single page (with BibTeX input and output)
+  -nodoc     only produces the body of the HTML documents
+  -nokeys    do not print the BibTeX keys
+  -nolinks   do not print any web link
+  -nobiblinks
+             do not add web links in the BibTeX output
+  -rawurl    print URL instead of file type
+  -heveaurl  use HeVeA's \url macro
+  -noabstract
+             do not print the abstracts (if any)
+  -nokeywords
+             do not print the keywords (if any)
+  -nodoi     do not insert the DOI links
+  -doi-prefix url
+             set the DOI links prefix (default is http://dx.doi.org/)
+  -noeprint  do not insert the eprint links
+  -eprint-prefix url
+             set the eprint links prefix (default is http://arxiv.org/abs/)
+  -linebreak add a linebreak between an entry and its links
+  -use-table enforce the use of HTML tables (to be used after -nokeys)
+  -noheader  do not print the header (bibtex2html command)
+  -nofooter  do not print the footer (bibtex2html web link)
+  -noexpand  do not expand abbreviations in the BibTeX output
+  -nobibsource
+             do not produce the BibTeX entries file
+  -fsuffix   give an alternate suffix for HTML files
+  -lsuffix   give an alternate suffix for HTML links
+  -suffix s  give an alternate suffix for HTML files and links
+  -citefile f
+             read keys to include from file f
+  -e key     exclude an entry
+  -m file    read (La)TeX macros in file
+  -f field   add a web link for that BibTeX field
+  -nf field name
+             add a web link for that BibTeX field, with the supplied name
+  -note field
+             declare a note field
+  -dl        use DL lists instead of TABLEs
+  -unicode   use Unicode characters for some LaTeX macros (as HTML entities)
+  -html-entities
+             use HTML entities for some LaTeX macros
+  -labelname use the label name when inserting a link
+  --print-keys
+             print the sorted bibtex keys and exit
+  -debug     verbose mode (to find incorrect BibTeX entries)
+  -q         quiet mode
+  -w         stop on warning
+  -v         print version and exit
+
+On-line documentation at http://www.lri.fr/~filliatr/bibtex2html/
+#+end_src
+
+** [[https://difftastic.wilfred.me.uk/introduction.html][Difftastic]]
+
+** Github Pages / Jekyll                        :web:
+https://docs.github.com/en/pages
+https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
+https://jekyllrb.com/docs/
+http://jmcglone.com/guides/github-pages/
+https://jekyllrb.com/docs/posts/
+https://simpleit.rocks/ruby/jekyll/jekyll-basic-concepts/
+
+** Latex
+*** tlmgr
+to call bibtex, specify *local* aux file
+
+for installing packages, use --usermode after tlmgr init-usertree
+:outdated_l3_layer:
+https://tex.stackexchange.com/questions/586467/
+
+sudo fmtutil-sys --all
+:END:
+
+for fonts install collection-fontsrecommended
+for russian: cyrillic, hyphen-russian, babel-russian, fontspec, collection-langcyrillic
+
+kpsewhich for searching latex path
+https://www.overleaf.com/learn/latex/Articles/An_introduction_to_Kpathsea_and_how_TeX_engines_search_for_files
+
+*** texdoc
+https://tex.stackexchange.com/questions/297004/
+tlmgr option docfiles 1
+tlmgr install --reinstall $(tlmgr list --only-installed | sed -E 's/i (.*):.*$/\1/')
+
+*** Installing fonts
+https://tug.org/fonts/fontinstall.html#fndb
+
+https://design.tutsplus.com/articles/different-font-file-types-explained-ott-ttf-woff--cms-39047
+https://fontsarena.com/blog/font-formats-and-use/
+https://creativemarket.com/blog/the-missing-guide-to-font-formats
+
+OTF/TTF and WOFF are most supported.
+
+mktexlsr
+updmap
+fmtutil
+*** Xetex
+https://www.tug.org/xetex/
+
+replace `babel` with `polyglossia`
+replace `lmodern` with `fontspec`
+replace `fancyhdr` with `scrlayer-scrpage`
+use `microtype`
+
+remove `inputenc`
+remove `fontenc`
+
+*** Lualatex
+http://www.luatex.org/
+
+** Markdown
+https://help.github.com/articles/markdown-basics/
+
+*** Markdown html export
+Add a local file to `markdown-css-paths`,
+can use npm package `generate-github-markdown-css` as a start
+
+** Pandoc
+https://pandoc.org/index.html
+#+NAME: text to pdf generation
+#+begin_src bash :results value
+pandoc ? -o output.pdf
+#+end_src
+
+** RST / Sphinx
+https://www.sphinx-doc.org/en/master/contents.html
+https://restructuredtext.readthedocs.io/en/latest/
+
+** Sed
+http://linuxcommando.blogspot.com/2008/03/using-sed-to-extract-lines-in-text-file.html
+
+https://learnbyexample.gitbooks.io/command-line-text-processing/content/gnu_sed.html
+
+https://learnbyexample.github.io/learn_gnused/
+
+https://unix.stackexchange.com/questions/112023/how-can-i-replace-a-string-in-a-files#251742
+
+extended regexs:
+sed -E 's/ / /'
+
+groups and subselection:
+echo "a test blah" | sed -n -E 's/a (.+) blah/\1/p'
+
+Filter lines with:
+'/pattern/d'
+
+Print Matching lines with:
+'/pattern/p'
+
+case Invariant:
+'/pattern/I'
+** Wordnet
     `wn`
 
     #+begin_src bash
@@ -49,111 +250,3 @@
     -grepr		List of Compound Words
     -over		Overview of Senses
     #+end_src
-
-*** Github Pages / Jekyll                       :web:
-https://docs.github.com/en/pages
-https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
-https://jekyllrb.com/docs/
-http://jmcglone.com/guides/github-pages/
-https://jekyllrb.com/docs/posts/
-https://simpleit.rocks/ruby/jekyll/jekyll-basic-concepts/
-
-*** Markdown
-https://help.github.com/articles/markdown-basics/
-
-*** RST / Sphinx
-https://www.sphinx-doc.org/en/master/contents.html
-https://restructuredtext.readthedocs.io/en/latest/
-
-*** Latex
-**** tlmgr
-to call bibtex, specify *local* aux file
-
-for installing packages, use --usermode after tlmgr init-usertree
-:outdated_l3_layer:
-https://tex.stackexchange.com/questions/586467/
-
-sudo fmtutil-sys --all
-:END:
-
-for fonts install collection-fontsrecommended
-for russian: cyrillic, hyphen-russian, babel-russian, fontspec, collection-langcyrillic
-
-
-kpsewhich for searching latex path
-https://www.overleaf.com/learn/latex/Articles/An_introduction_to_Kpathsea_and_how_TeX_engines_search_for_files
-
-**** texdoc
-https://tex.stackexchange.com/questions/297004/
-tlmgr option docfiles 1
-tlmgr install --reinstall $(tlmgr list --only-installed | sed -E 's/i (.*):.*$/\1/')
-
-**** Installing fonts
-https://tug.org/fonts/fontinstall.html#fndb
-
-https://design.tutsplus.com/articles/different-font-file-types-explained-ott-ttf-woff--cms-39047
-https://fontsarena.com/blog/font-formats-and-use/
-https://creativemarket.com/blog/the-missing-guide-to-font-formats
-
-OTF/TTF and WOFF are most supported.
-
-
-
-mktexlsr
-updmap
-fmtutil
-**** Xetex
-https://www.tug.org/xetex/
-
-replace `babel` with `polyglossia`
-replace `lmodern` with `fontspec`
-replace `fancyhdr` with `scrlayer-scrpage`
-use `microtype`
-
-
-remove `inputenc`
-remove `fontenc`
-
-**** Lualatex
-http://www.luatex.org/
-
-*** Pandoc
-#+NAME: text to pdf generation
-#+begin_src bash :results value
-pandoc ? -o output.pdf
-#+end_src
-
-*** Markdown html export
-Add a local file to `markdown-css-paths`,
-can use npm package `generate-github-markdown-css` as a start
-
-*** [[https://difftastic.wilfred.me.uk/introduction.html][Difftastic]]
-
-*** Awk
-#+begin_src bash
-# Getting subgroups
-awk 'match($0, /HREF="(.+?)"/, a) {print a[1]}'
-
-# checking length
-awk 'length < 10 {print $0}'
-
-# in place editing and printing at end of file
-gawk -i inplace '/if __name__ / {print "##-- ifmain" } {print $0} ENDFILE {print "##-- end ifmain"}'
-#+end_src awk
-
-*** Sed
-extended regexs:
-sed -E 's/ / /'
-
-groups and subselection:
-echo "a test blah" | sed -n -E 's/a (.+) blah/\1/p'
-
-Filter lines with:
-'/pattern/d'
-
-Print Matching lines with:
-'/pattern/p'
-
-case Invariant:
-'/pattern/I'
-

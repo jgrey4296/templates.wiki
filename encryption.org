@@ -1,15 +1,21 @@
 #+title: GPG/Encryptions
 
-* Main
+* toc :toc:
+- [[#main][main]]
+  - [[#gpg-conf][GPG Conf]]
+  - [[#gpg-notes-v-2211][GPG Notes (v 2.2.11)]]
+  - [[#openssl][OpenSSL]]
+- [[#links][Links]]
 
-* GPG Conf
+* main
+** GPG Conf
 gpgconf to modify and update gpg-agent settings, restart the service etc
 
 gpgconf --kill gpg-agent
-* GPG Notes (v 2.2.11)
-** *Short IDs*: Last 8 digits of fingerprint
+** GPG Notes (v 2.2.11)
+*** *Short IDs*: Last 8 digits of fingerprint
 
-** Basic Protocol
+*** Basic Protocol
    Create Key
    Create Revocation Cert
    Create Fingerprint
@@ -25,7 +31,7 @@ gpgconf --kill gpg-agent
    encrypt messages to them using their public key,
    or verify they sent a plaintext signature.
 
-** Setup for Emacs
+*** Setup for Emacs
 https://emacs.stackexchange.com/questions/32881
 
 use epg package,
@@ -36,48 +42,48 @@ and set pinentry-program to pinentry-mac's path in gpg-agent.conf
 
 reload the configuration with "gpgconf --reload gpg-agent", and
 
-** List keys
+*** List keys
    gpg -k
    gpg --list-sigs
 
-** Importing a key:
+*** Importing a key:
    Works for secret and public keys
    gpg --import [filename]
 
-** Generating a key
+*** Generating a key
    gpg --gen-key
    gpg --gen-revoke --armor --output=RevocationCertificate.asc [email]
 
-** Deleting a key:
+*** Deleting a key:
    gpg --delete-secret-keys
    gpg --delete-keys
 
-** Get a fingerprint
+*** Get a fingerprint
    Fingerprints give a shorter to verify hash of public keys
    gpg --fingerprint [email]
 
-** Sign a key
+*** Sign a key
    gpg --sign-key [email]
    or
    gpg --interactive --edit-key [email]
 
-** Export keys
+*** Export keys
    gpg --armor --export[-secret-keys] [-o file] [-a ID | email]
 
-** Encrypt
+*** Encrypt
    *Don't forget to add yourself to the recipients*
    gpg [-o output] --sign --armor [-r recipient] [-e file]
 
-** Decrypt
+*** Decrypt
    gpg  -o output -d file
 
-** Sign a plaintext message
+*** Sign a plaintext message
    gpg --clearsign file
 
-** Verify a signature
+*** Verify a signature
    gpg --verify file
 
-** Using Stronger Encryption
+*** Using Stronger Encryption
    gpg --interactive --edit-key [email]
    Then 'showpref' will show algorithm preferences
    from most - least.
@@ -86,7 +92,7 @@ reload the configuration with "gpgconf --reload gpg-agent", and
 
    then 'save'
 
-* OpenSSL
+** OpenSSL
 https://www.sslshopper.com/article-most-common-openssl-commands.html
 
 /etc/ssl/certs - linux

@@ -1,5 +1,0 @@
-* Find
-To find files, but not search .git directories:
-#+begin_src bash
-find ? -type f -a -not -name "DS_Store" -print -o -type d -name ".git" -prune
-#+end_src

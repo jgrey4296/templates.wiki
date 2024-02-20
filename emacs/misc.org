@@ -1,4 +1,9 @@
-* Emacs
+#+title: Misc Emacs
+* toc :toc:
+- [[#main][Main]]
+  - [[#debugging][debugging]]
+
+* Main
 https://orgmode.org/manual/Exporting.html
 https://emacs.stackexchange.com/questions/10392
 https://stackoverflow.com/questions/22072773/

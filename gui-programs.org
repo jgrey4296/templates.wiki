@@ -1,4 +1,12 @@
-* GUI Programs
+#+title: GUI Programs
+
+* toc :toc:
+- [[#main][Main]]
+  - [[#firefox][Firefox]]
+  - [[#godot][Godot]]
+  - [[#tmux][TMux]]
+
+* Main
 ** Firefox
 Get to configs with about:config
 "reader.parse-on-load.force-enabled" for reader view force

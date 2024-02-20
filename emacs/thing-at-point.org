@@ -1,4 +1,6 @@
-# Thing at Point
+#+title: Thing At Point
+
+* Main
 forward-{op}
 beginning-{op}
 end-{op}

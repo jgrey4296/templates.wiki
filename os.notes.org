@@ -1,6 +1,20 @@
 #+TITLE: OS Notes
 
-* Overview
+* toc :toc:
+- [[#linux][Linux]]
+  - [[#main-locations][Main Locations]]
+  - [[#startup][Startup]]
+  - [[#snap][Snap]]
+  - [[#apt][Apt]]
+  - [[#dpkg][dpkg]]
+  - [[#networking][Networking]]
+- [[#mac][Mac]]
+  - [[#homebrew][Homebrew]]
+  - [[#launchd][Launchd]]
+  - [[#system-profiler][System profiler]]
+  - [[#iterm][Iterm]]
+- [[#window][Window]]
+- [[#links][Links]]
 
 * Linux
 ** Main Locations

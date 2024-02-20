@@ -1,7 +1,0 @@
-* Man
-adding MANPATH adds a custom location
-
-Pandoc creates man pages from markdown:
-`pandoc ms.1.md -s -t man -o ms.1`
-
-Man expects pages to be gzipped

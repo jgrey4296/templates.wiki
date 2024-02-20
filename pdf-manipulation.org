@@ -1,5 +1,18 @@
-** Pdf and Images
-*** Exiftool
+#+title: Pdfs
+
+* toc :toc:
+- [[#main][main]]
+  - [[#exiftool][Exiftool]]
+  - [[#image-pdf-calls][Image Pdf calls]]
+  - [[#pdftotext][pdftotext]]
+  - [[#pdf-metadata][Pdf Metadata]]
+  - [[#tesseract][Tesseract]]
+  - [[#ffmpeg][ffmpeg]]
+  - [[#imagemagick][imagemagick]]
+  - [[#pdfimages][pdfimages]]
+
+* main
+** Exiftool
 https://exiftool.org/
 
 import exif
@@ -9,7 +22,7 @@ data = exif.Image(f)
 then delete the user_comment, set it,
 and write to a file using data.get_file()
 
-*** Image Pdf calls
+** Image Pdf calls
 #+NAME: image to pdf generation
 #+begin_src bash :results value
 convert ? -alpha off ./temp/`?`
@@ -18,7 +31,7 @@ img2pdf --output `?`.pdf --pagesize A4 --auto-orient ?
 pdftk * cat output diagrams.pdf
 #+end_src
 
-*** pdftotext
+** pdftotext
 #+begin_src bash :results output
 pdftotext [options] <PDF-file> [<text-file>]
 #+end_src
@@ -57,9 +70,7 @@ Usage: pdftotext [options] <PDF-file> [<text-file>]
   -?                   : print usage information
 #+end_src
 
-
-
-*** Pdf Metadata
+** Pdf Metadata
 #+begin_src bash
 exiftool file.pdf
 
@@ -89,10 +100,10 @@ InfoBegin
 InfoKey: JGData
 InfoValue: Blah,Blee
 
-*** Tesseract
+** Tesseract
 https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html
 
-*** ffmpeg
+** ffmpeg
 https://ffmpeg.org/
 
 #+begin_bash
@@ -117,7 +128,7 @@ from https://superuser.com/questions/384073
 
 https://stackoverflow.com/questions/10957412
 
-*** imagemagick
+** imagemagick
 https://imagemagick.org/script/command-line-tools.php
 #+begin_bash options
 magick animate   :: animate images when in x11
@@ -134,7 +145,7 @@ magick stream    :: pixels at a time
 
 #+end_bash
 
-*** pdfimages
+** pdfimages
 
 pdfimages version 4.04 [www.xpdfreader.com]
 Copyright 1996-2022 Glyph & Cog, LLC
@@ -154,4 +165,3 @@ Usage: pdfimages [options] <PDF-file> <image-root>
   -help            : print usage information
   --help           : print usage information
   -?               : print usage information
-

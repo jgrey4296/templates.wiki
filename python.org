@@ -1,6 +1,12 @@
-# Python
-https://www.bitecode.dev/p/python-312-what-didnt-make-the-headlines
+#+title: Python
 
+
+* toc :toc:
+- [[#main][main]]
+  - [[#pypi-uploading][Pypi Uploading]]
+
+* main
+https://www.bitecode.dev/p/python-312-what-didnt-make-the-headlines
 ** Pypi Uploading
 python -m build ./
 twine upload -u __token__ -p {password} ./dist/*

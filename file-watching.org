@@ -1,2 +1,0 @@
-* lskq
-for checking file watchers
