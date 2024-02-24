@@ -1,0 +1,12 @@
+#+TITLE: Coq
+
+* Overview :toc:
+- [[#main][Main]]
+  - [[#projects][Projects]]
+- [[#links][Links]]
+
+* Main
+** Projects
+place a '_CoqProject' at root
+* Links
+https://coq.inria.fr/doc/V8.19.0/refman/practical-tools/utilities.html?highlight=coq%20project

@@ -8,6 +8,7 @@
   - [[#apt][Apt]]
   - [[#dpkg][dpkg]]
   - [[#networking][Networking]]
+  - [[#usb-wake][USB Wake]]
 - [[#mac][Mac]]
   - [[#homebrew][Homebrew]]
   - [[#launchd][Launchd]]
@@ -61,6 +62,13 @@ systemctl restart Networking.service
 
 also: nmcli
 
+*** Firewall: UFW
+sudo ufw allow ssh
+
+** USB Wake
+https://askubuntu.com/questions/1268107
+lsusb
+then modify /sys/bus/usb/devices/usb{bus}/power/wakeup to enabled
 * Mac
 launchctl stop com.apple.SafariBookmarksSyncAgent
 

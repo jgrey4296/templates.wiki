@@ -3,6 +3,7 @@
 * Overview :toc:
 - [[#main][Main]]
   - [[#c][C]]
+  - [[#dotnet][dotnet]]
   - [[#elixir--erlang][Elixir / Erlang]]
   - [[#javascript][Javascript]]
   - [[#jvm][JVM]]
@@ -16,6 +17,9 @@
   - [[#cookiecutter][Cookiecutter]]
   - [[#meson][Meson]]
   - [[#nix][Nix]]
+  - [[#bumpver][bumpver]]
+  - [[#lsp][lsp]]
+  - [[#pre-commit][pre-commit]]
 - [[#links][Links]]
 
 * Main
@@ -24,6 +28,12 @@
 https://www.gnu.org/software/make/manual/make.html
 https://www.gnu.org/software/automake/manual/automake.html#Autotools-Introduction
 
+** dotnet
+https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/types/boxing-and-unboxing
+
+https://github.com/quozd/awesome-dotnet
+
+https://terminalroot.com/how-to-install-csharp-on-ubuntu-and-getting-started/
 ** Elixir / Erlang
 *** ASDF                                          :elixir:erlang:
 vms: https://github.com/asdf-vm/asdf
@@ -184,18 +194,24 @@ https://github.com/radian-software/straight.el#the-recipe-format
 *** Opam
 https://opam.ocaml.org/
 ** Python
+*** Pypi
+python -m build ./
+twine upload -u __token__ -p {password} ./dist/*
 *** Conda                                         :python:
 https://conda.io/projects/conda/en/latest/user-guide/index.html
 *** Mamba
 https://mamba.readthedocs.io/en/latest/index.html
 *** Pip                                           :python:
 https://pip.pypa.io/en/stable/
+https://github.com/bndr/pipreqs
+https://github.com/jgonggrijp/pip-review
 
 *** Poetry                                        :python:
 https://python-poetry.org/docs/master/
 
 *** Scons                                         :python:
 https://scons.org/doc/production/HTML/scons-user.html
+
 
 ** Ruby
 *** RubyGems                                      :ruby:
@@ -233,5 +249,15 @@ https://mesonbuild.com/
 ** Nix
 https://nixos.org/manual/nix/stable/introduction.html
 
+** bumpver
+https://github.com/mbarkhau/bumpver
 
+** lsp
+https://emacs-lsp.github.io/lsp-mode/
+https://github.com/fredcamps/lsp-jedi
+https://microsoft.github.io/language-server-protocol/
+https://www.ncameron.org/blog/how-the-rls-works/
+
+** pre-commit
+https://pre-commit.com/#plugins
 * Links

@@ -3,6 +3,7 @@
 * toc :toc:
 - [[#main][Main]]
   - [[#hooks][hooks]]
+  - [[#pre-commit][pre-commit]]
 
 * Main
 https://stackoverflow.com/questions/45272492
@@ -698,3 +699,7 @@ messages for the user.
 The default update hook, when enabled--and with
 hooks.allowunannotated config option unset or set to
 false--prevents unannotated tags to be pushed.
+
+
+** pre-commit
+https://pre-commit.com/

@@ -1,0 +1,84 @@
+#+TITLE: AI Notes
+
+* Overview :toc:
+- [[#main][Main]]
+  - [[#jacamo][Jacamo]]
+  - [[#jade][Jade]]
+  - [[#clingo][clingo]]
+  - [[#prolog][prolog]]
+  - [[#c--causal-calculator][C+ / causal calculator]]
+  - [[#instal][instal]]
+  - [[#jason][jason]]
+  - [[#soar][soar]]
+  - [[#ceptre][ceptre]]
+  - [[#cartago][cartago]]
+  - [[#drools][drools]]
+  - [[#encounter-editor][encounter editor]]
+  - [[#inform][inform]]
+  - [[#moise][moise]]
+  - [[#netlogo][netlogo]]
+- [[#links][Links]]
+
+* Main
+
+** Jacamo
+https://github.com/jacamo-lang/jacamo
+** Jade
+https://jade.tilab.com/
+** clingo
+https://potassco.org/
+** prolog
+http://www.swi-prolog.org/pldoc/man
+** C+ / causal calculator
+http://homepage.divms.uiowa.edu/~hzhang/sato.html
+http://reasoning.eas.asu.edu/cplus2asp/obtaining_cplus2asp.html
+http://vlsicad.eecs.umich.edu/BK/Slots/cache/sat.inesc.pt/~jpms/grasp/
+http://www.bayardo.org/resources.html
+http://www.cs.rochester.edu/u/kautz/
+http://www.cs.utexas.edu/users/tag/cc/ccalc.html
+http://www.princeton.edu/~chaff/software.html
+https://en.wikipedia.org/wiki/Action_language
+https://github.com/roberto-bayardo/google-extremal-sets
+https://github.com/roberto-bayardo/relsat
+https://github.com/samidhtalsania/Cplus2ASP
+https://github.com/samidhtalsania/Cplus2ASP/tree/master
+https://home.mis.u-picardie.fr/~cli/EnglishPage.html
+https://www.cs.utexas.edu/users/tag/cc/tutorial/toc.html
+** instal
+https://instsuite.github.io/guide.html
+** jason
+https://github.com/jason-lang/jason
+** soar
+http://code.google.com/p/soar/wiki/Downloads
+https://github.com/SoarGroup/Soar
+https://soar.eecs.umich.edu/articles/downloads/soar-suite
+https://github.com/SoarGroup/Soar/releases/tag/releases%2F9.6.1
+** ceptre
+http://microceptre.glitch.me/
+http://www.cs.cmu.edu/~cmartens/ceptre.pdf
+** cartago
+** drools
+http://docs.jboss.org/drools/release/6.3.0.Final/drools-docs/html_single/index.html
+http://legacy.drools.codehaus.org/Rete
+http://www.jbug.jp/trans/jboss-rules3.0.2/ja/html/bk01-toc.html
+https://docs.drools.org/7.73.0.Final/drools-docs/html_single/index.html
+https://docs.jboss.org/drools/release/5.2.0.Final/drools-expert-docs/html/ch03.html
+** encounter editor
+https://github.com/storytron/encounter-editor-3.11
+** inform
+https://github.com/ganelson/inweb
+http://inform7.com/about/
+http://inform7.com/learn/
+http://catn.decontextualize.com/inform7/
+https://ganelson.github.io/inform/index.html
+** moise
+http://moise.sourceforge.net/
+http://moise.sourceforge.net/doc/MAP-EASSS10.pdf
+http://moise.sourceforge.net/doc/dagstuhl06-slides.pdf
+http://www.madkit.org/
+https://moise.sourceforge.net/doc/api/index.html
+** netlogo
+http://ccl.northwestern.edu/netlogo/docs/dictionary.html#link
+http://ccl.northwestern.edu/netlogo/docs/programming.html
+https://github.com/NetLogo/NW-Extension
+* Links

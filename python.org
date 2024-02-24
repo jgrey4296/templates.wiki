@@ -3,10 +3,16 @@
 
 * toc :toc:
 - [[#main][main]]
-  - [[#pypi-uploading][Pypi Uploading]]
+  - [[#coverage][coverage]]
+  - [[#pytest][pytest]]
+  - [[#sympy][sympy]]
 
 * main
 https://www.bitecode.dev/p/python-312-what-didnt-make-the-headlines
-** Pypi Uploading
-python -m build ./
-twine upload -u __token__ -p {password} ./dist/*
+** coverage
+https://coverage.readthedocs.io/en/7.4.1/
+** pytest
+https://docs.pytest.org/en/7.1.x/index.html
+** sympy
+
+https://docs.sympy.org/latest/guides/index.html
