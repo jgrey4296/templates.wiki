@@ -1,18 +1,5 @@
 #+TITLE: Misc
 
-* Overview :toc:
-- [[#main][Main]]
-  - [[#curl][Curl]]
-  - [[#find][Find]]
-  - [[#lskq][lskq]]
-  - [[#mbsync-and-mu][mbsync and mu]]
-  - [[#man][Man]]
-  - [[#network][Network]]
-  - [[#performance][Performance]]
-  - [[#supercollider][Supercollider]]
-  - [[#unison][Unison]]
-- [[#links][Links]]
-
 * Main
 ** Curl
 https://tecnoysoft.com/en/how-to-obtain-the-real-url-behind-a-shortened-url-using-curl/

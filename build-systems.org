@@ -1,27 +1,5 @@
 #+title: Build Systems
 
-* Overview :toc:
-- [[#main][Main]]
-  - [[#c][C]]
-  - [[#dotnet][dotnet]]
-  - [[#elixir--erlang][Elixir / Erlang]]
-  - [[#javascript][Javascript]]
-  - [[#jvm][JVM]]
-  - [[#lisp][Lisp]]
-  - [[#ocaml--coq][Ocaml / Coq]]
-  - [[#python][Python]]
-  - [[#ruby][Ruby]]
-  - [[#rust][Rust]]
-- [[#misc][Misc]]
-  - [[#compiling-aseprite-from-source][Compiling Aseprite from source]]
-  - [[#cookiecutter][Cookiecutter]]
-  - [[#meson][Meson]]
-  - [[#nix][Nix]]
-  - [[#bumpver][bumpver]]
-  - [[#lsp][lsp]]
-  - [[#pre-commit][pre-commit]]
-- [[#links][Links]]
-
 * Main
 ** C
 *** Make                                          :cli:
@@ -100,6 +78,7 @@ concat
 connect
 concurrent
 
+*** npm
 ** JVM
 *** Ant
 https://ant.apache.org/manual/index.html
@@ -155,7 +134,39 @@ keytool
 
 *** Sdkman!
 https://sdkman.io/
-may need to activate in a subshell
+
+#+NAME: subshell setup
+#+begin_src python :results output
+jvm!
+#+end_src
+
+available jdks: https://sdkman.io/jdks
+available sdks: https://sdkman.io/sdks
+
+#+NAME: install an sdk
+#+begin_src bash :results output
+sdk install java
+sdk install scala 3.3.3
+
+sdk uninstall scala
+#+end_src
+
+#+NAME: use a version
+#+begin_src python :results output
+sdk use scala 3.3.3
+sdk default scala 3.3.3
+#+end_src
+
+
+#+NAME: info
+#+begin_src python :results output
+sdk current
+sdk current java
+sdk version
+#+end_src
+
+Use '.sdkmanrc' files to setup local environments
+
 
 *** Sdkmanager                                    :android:java:
 https://developer.android.com/tools/sdkmanager
@@ -232,6 +243,8 @@ https://rust-lang.github.io/rustup/
 rustup component add rustfmt-preview rustfix clippy rust-analyzer rust-gdb
 #+end_src
 
+** Haskell
+*** Cabal
 * Misc
 ** Compiling Aseprite from source               :asprite:
   Follow the instructions to install google depot_tools, then skia.

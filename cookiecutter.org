@@ -1,0 +1,21 @@
+#+TITLE: CookieCutter
+
+* Main
+** usage
+
+
+* Projects
+** android
+** coq
+** el
+** epub
+** godot
+** instal
+** jacamo
+** prolog
+** py
+** rust
+** rust_el
+** rust_py
+** web
+* Links

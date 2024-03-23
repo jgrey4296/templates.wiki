@@ -1,0 +1,91 @@
+#+TITLE: Env Management
+
+* Overview :toc:
+- [[#main][Main]]
+  - [[#python][python]]
+  - [[#elixir][elixir]]
+  - [[#jvm][jvm]]
+  - [[#dotnet][dotnet]]
+  - [[#rust][rust]]
+- [[#links][Links]]
+
+* Main
+** python
+*** mamba
+*** conda
+*** poetry
+** elixir
+*** ASDF                                          :elixir:erlang:
+vms: https://github.com/asdf-vm/asdf
+
+https://samuelmullen.com/articles/customizing_elixirs_iex
+https://itnext.io/a-collection-of-tips-for-elixirs-interactive-shell-iex-bff5e177405b?gi=3b2000b5d04b
+https://subscription.packtpub.com/book/programming/9781784397517/5/ch05lvl1sec59/connecting-nodes
+
+#+NAME: Connecting
+#+begin_src bash :results output
+# Machine 1:
+iex --name node@192.168.1.15 --cookie test
+
+# Machine 2:
+iex --name node@192.168.1.68 --cookie test
+Node.connect :"node@192.168.1.15"
+Node.list
+#+end_src
+
+** jvm
+*** Sdkman!
+https://sdkman.io/
+
+#+NAME: subshell setup
+#+begin_src python :results output
+jvm!
+#+end_src
+
+available jdks: https://sdkman.io/jdks
+available sdks: https://sdkman.io/sdks
+
+#+NAME: install an sdk
+#+begin_src bash :results output
+sdk install java
+sdk install scala 3.3.3
+
+sdk uninstall scala
+#+end_src
+
+#+NAME: use a version
+#+begin_src python :results output
+sdk use scala 3.3.3
+sdk default scala 3.3.3
+#+end_src
+
+
+#+NAME: info
+#+begin_src python :results output
+sdk current
+sdk current java
+sdk version
+#+end_src
+
+Use '.sdkmanrc' files to setup local environments
+
+
+*** Sdkmanager                                    :android:java:
+https://developer.android.com/tools/sdkmanager
+management of different jdks and android sdk's
+
+**** Linux Install
+install straight from above link
+
+**** Mac Install
+on mac, bootstrap with:
+brew install --cask android-studio
+brew install --cask android-commandlinetools
+then use that sdkmanager to install actual sdks etc in $android_home
+add installed java versions using jenv,
+activate as necessary
+
+** dotnet
+** rust
+*** rustup
+* Links
