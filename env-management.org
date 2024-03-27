@@ -1,14 +1,5 @@
 #+TITLE: Env Management
 
-* Overview :toc:
-- [[#main][Main]]
-  - [[#python][python]]
-  - [[#elixir][elixir]]
-  - [[#jvm][jvm]]
-  - [[#dotnet][dotnet]]
-  - [[#rust][rust]]
-- [[#links][Links]]
-
 * Main
 ** python
 *** mamba
@@ -21,6 +12,83 @@ vms: https://github.com/asdf-vm/asdf
 https://samuelmullen.com/articles/customizing_elixirs_iex
 https://itnext.io/a-collection-of-tips-for-elixirs-interactive-shell-iex-bff5e177405b?gi=3b2000b5d04b
 https://subscription.packtpub.com/book/programming/9781784397517/5/ch05lvl1sec59/connecting-nodes
+
+#+NAME: asdf-usage
+#+begin_src bash :results output
+asdf --help
+#+end_src
+
+#+RESULTS: asdf-usage
+#+begin_example
+version: v0.13.1-fad23bc
+
+MANAGE PLUGINS
+asdf plugin add <name> [<git-url>]      Add a plugin from the plugin repo OR,
+                                        add a Git repo as a plugin by
+                                        specifying the name and repo url
+asdf plugin list [--urls] [--refs]      List installed plugins. Optionally show
+                                        git urls and git-ref
+asdf plugin list all                    List plugins registered on asdf-plugins
+                                        repository with URLs
+asdf plugin remove <name>               Remove plugin and package versions
+asdf plugin update <name> [<git-ref>]   Update a plugin to latest commit on
+                                        default branch or a particular git-ref
+asdf plugin update --all                Update all plugins to latest commit on
+                                        default branch
+
+MANAGE PACKAGES
+asdf current                            Display current version set or being
+                                        used for all packages
+asdf current <name>                     Display current version set or being
+                                        used for package
+asdf global <name> <version>            Set the package global version
+asdf global <name> latest[:<version>]   Set the package global version to the
+                                        latest provided version
+asdf help <name> [<version>]            Output documentation for plugin and tool
+asdf install                            Install all the package versions listed
+                                        in the .tool-versions file
+asdf install <name>                     Install one tool at the version
+                                        specified in the .tool-versions file
+asdf install <name> <version>           Install a specific version of a package
+asdf install <name> latest[:<version>]  Install the latest stable version of a
+                                        package, or with optional version,
+                                        install the latest stable version that
+                                        begins with the given string
+asdf latest <name> [<version>]          Show latest stable version of a package
+asdf latest --all                       Show latest stable version of all the
+                                        packages and if they are installed
+asdf list <name> [version]              List installed versions of a package and
+                                        optionally filter the versions
+asdf list all <name> [<version>]        List all versions of a package and
+                                        optionally filter the returned versions
+asdf local <name> <version>             Set the package local version
+asdf local <name> latest[:<version>]    Set the package local version to the
+                                        latest provided version
+asdf shell <name> <version>             Set the package version to
+                                        `ASDF_${LANG}_VERSION` in the current shell
+asdf uninstall <name> <version>         Remove a specific version of a package
+asdf where <name> [<version>]           Display install path for an installed
+                                        or current version
+asdf which <command>                    Display the path to an executable
+
+UTILS
+asdf exec <command> [args...]           Executes the command shim for current version
+asdf env <command> [util]               Runs util (default: `env`) inside the
+                                        environment used for command shim execution.
+asdf info                               Print OS, Shell and ASDF debug information.
+asdf reshim <name> <version>            Recreate shims for version of a package
+asdf shim-versions <command>            List the plugins and versions that
+                                        provide a command
+asdf update                             Update asdf to the latest stable release
+asdf update --head                      Update asdf to the latest on the master branch
+
+RESOURCES
+GitHub: https://github.com/asdf-vm/asdf
+Docs:   https://asdf-vm.com
+
+"Late but latest"
+-- Rajinikanth
+#+end_example
 
 #+NAME: Connecting
 #+begin_src bash :results output
@@ -59,7 +127,6 @@ sdk use scala 3.3.3
 sdk default scala 3.3.3
 #+end_src
 
-
 #+NAME: info
 #+begin_src python :results output
 sdk current
@@ -68,7 +135,6 @@ sdk version
 #+end_src
 
 Use '.sdkmanrc' files to setup local environments
-
 
 *** Sdkmanager                                    :android:java:
 https://developer.android.com/tools/sdkmanager
@@ -86,6 +152,113 @@ add installed java versions using jenv,
 activate as necessary
 
 ** dotnet
+
+#+NAME: dotnet-usage
+#+begin_src bash :results output
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet --help
+#+end_src
+
+#+RESULTS: dotnet-usage
+#+begin_example
+7.0.115 [/usr/lib/dotnet/sdk]
+Microsoft.AspNetCore.App 7.0.15 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 7.0.15 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+Usage: dotnet [runtime-options] [path-to-application] [arguments]
+
+Execute a .NET application.
+
+runtime-options:
+  --additionalprobingpath <path>   Path containing probing policy and assemblies to probe for.
+  --additional-deps <path>         Path to additional deps.json file.
+  --depsfile                       Path to <application>.deps.json file.
+  --fx-version <version>           Version of the installed Shared Framework to use to run the application.
+  --roll-forward <setting>         Roll forward to framework version  (LatestPatch, Minor, LatestMinor, Major, LatestMajor, Disable).
+  --runtimeconfig                  Path to <application>.runtimeconfig.json file.
+
+path-to-application:
+  The path to an application .dll file to execute.
+
+Usage: dotnet [sdk-options] [command] [command-options] [arguments]
+
+Execute a .NET SDK command.
+
+sdk-options:
+  -d|--diagnostics  Enable diagnostic output.
+  -h|--help         Show command line help.
+  --info            Display .NET information.
+  --list-runtimes   Display the installed runtimes.
+  --list-sdks       Display the installed SDKs.
+  --version         Display .NET SDK version in use.
+
+SDK commands:
+  add               Add a package or reference to a .NET project.
+  build             Build a .NET project.
+  build-server      Interact with servers started by a build.
+  clean             Clean build outputs of a .NET project.
+  format            Apply style preferences to a project or solution.
+  help              Show command line help.
+  list              List project references of a .NET project.
+  msbuild           Run Microsoft Build Engine (MSBuild) commands.
+  new               Create a new .NET project or file.
+  nuget             Provides additional NuGet commands.
+  pack              Create a NuGet package.
+  publish           Publish a .NET project for deployment.
+  remove            Remove a package or reference from a .NET project.
+  restore           Restore dependencies specified in a .NET project.
+  run               Build and run a .NET project output.
+  sdk               Manage .NET SDK installation.
+  sln               Modify Visual Studio solution files.
+  store             Store the specified assemblies in the runtime package store.
+  test              Run unit tests using the test runner specified in a .NET project.
+  tool              Install or manage tools that extend the .NET experience.
+  vstest            Run Microsoft Test Engine (VSTest) commands.
+  workload          Manage optional workloads.
+
+Additional commands from bundled tools:
+  dev-certs         Create and manage development certificates.
+  fsi               Start F# Interactive / execute F# scripts.
+  user-jwts         Manage JSON Web Tokens in development.
+  user-secrets      Manage development user secrets.
+  watch             Start a file watcher that runs a command when files change.
+
+Run 'dotnet [command] --help' for more information on a command.
+#+end_example
+
+#+NAME: nuget
+#+begin_src bash :results output
+dotnet nuget
+#+end_src
+
+#+RESULTS: nuget
+#+begin_example
+NuGet Command Line 6.4.2.32767
+
+Usage: dotnet nuget [options] [command]
+
+Options:
+  -h|--help  Show help information
+  --version  Show version information
+
+Commands:
+  add      Add a NuGet source.
+  delete   Deletes a package from the server.
+  disable  Disable a NuGet source.
+  enable   Enable a NuGet source.
+  list     List configured NuGet sources.
+  locals   Clears or lists local NuGet resources such as http requests cache, packages folder, plugin operations cache  or machine-wide global packages folder.
+  push     Pushes a package to the server and publishes it.
+  remove   Remove a NuGet source.
+  sign     Signs NuGet package(s) at <package-paths> with the specified certificate.
+  trust    Manage the trusted signers.
+  update   Update a NuGet source.
+  verify   Verifies a signed NuGet package.
+
+Use "dotnet nuget [command] --help" for more information about a command.
+
+#+end_example
+
 ** rust
 *** rustup
 * Links

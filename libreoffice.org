@@ -1,0 +1,25 @@
+#+TITLE: Libreoffice
+
+* Main
+
+
+* Paths
+
+** autocorrect
+~/.config/libreoffice/4/user/autocorr
+** backups
+~/.config/libreoffice/4/user/backup
+** classification
+/usr/lib/libreoffice/share/classification/example.xml
+** dictionaries
+~/.config/libreoffice/4/user/wordbook
+** gallery
+~/.config/libreoffice/4/user/gallery
+** images
+~/.config/libreoffice/4/user/gallery
+** my documents
+
+** templates
+~/.config/libreoffice/4/user/template
+** temp
+* Links
