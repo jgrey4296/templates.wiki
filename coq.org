@@ -1,12 +1,17 @@
 #+TITLE: Coq
 
-* Overview :toc:
-- [[#main][Main]]
-  - [[#projects][Projects]]
-- [[#links][Links]]
+* Usage
 
-* Main
+https://coq.inria.fr/doc/V8.18.0/refman/
+https://softwarefoundations.cis.upenn.edu/
+https://coq.inria.fr/coq-package-index
+https://coq.inria.fr/distrib/current/stdlib/
+
+* Topics
 ** Projects
 place a '_CoqProject' at root
+** emacs proofgeneral
+https://proofgeneral.github.io/doc/master/userman/
+
 * Links
 https://coq.inria.fr/doc/V8.19.0/refman/practical-tools/utilities.html?highlight=coq%20project

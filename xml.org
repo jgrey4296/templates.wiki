@@ -1,55 +1,10 @@
 #+title: XML
-* toc :toc:
-- [[#main][Main]]
-  - [[#xpath][XPath]]
-  - [[#xidel][xidel]]
-  - [[#xml-starlet][XML Starlet]]
-  - [[#trang][Trang]]
-  - [[#xsdata-plantuml][xsdata plantuml]]
-  - [[#saxon][Saxon]]
-  - [[#xmllint][xmllint]]
-  - [[#xmltwig][XML::Twig]]
 
-* Main
-** XPath                                        :query_language:
-#+NAME: Example Code
-#+begin_src xpath :results output
-# display the last names of all people in the doc
-//person/@last-name
+* Tools
+** [[http://saxon.sourceforge.net/][Saxon]]
 
-# get the 2nd person node
-/people/person[2]
-
-# get all the person nodes that have addresses in denver
-//person[address/@city='denver']
-
-# get all the addresses that have "south" in the street name
-//address[contains(@street, 'south')]
-
-# reject certain nodes:
-//(* except script)
-//*[not(self::script)]
-
-# Extract an attribute value:
-//a/extract(@href, '.*')
-#+end_src
-
-#+begin_src xpath
-# Axes
-ancestor
-ancestor-or-self
-attribute / @
-child
-descendant
-descendantor-self
-following
-following-sibling
-parent
-preceding
-preceding-sibling
-self / .
-
-#+end_src
+** [[https://relaxng.org/jclark/trang-manual.html][Trang]]                                        :schema:
+trang [input.xmls] output.xsd
 
 ** [[https://www.videlibri.de/xidel.html][xidel]]                                        :cli:query:
 #+begin_src bash
@@ -57,15 +12,99 @@ self / .
 xidel -s --output-format=xml --xpath "//table/following-sibling::*[//*[@id='printfooter']/preceding::node()]" `?`
 #+end_src
 
-** [[http://xmlstar.sourceforge.net/][XML Starlet]]
-#+NAME: commands
+** xmllint
+https://gitlab.gnome.org/GNOME/libxml2
+
 #+begin_src bash :results output
-xml
+	xmllint 2>&1
 #+end_src
 
-:xml_command:
+#+RESULTS:
+#+begin_example
+Usage : xmllint [options] XMLfiles ...
+	Parse the XML files and output the result of the parsing
+	--version : display the version of the XML library used
+	--debug : dump a debug tree of the in-memory document
+	--shell : run a navigating shell
+	--debugent : debug the entities defined in the document
+	--copy : used to test the internal copy implementation
+	--recover : output what was parsable on broken XML documents
+	--huge : remove any internal arbitrary parser limits
+	--noent : substitute entity references by their value
+	--noenc : ignore any encoding specified inside the document
+	--noout : don't output the result tree
+	--path 'paths': provide a set of paths for resources
+	--load-trace : print trace of all external entities loaded
+	--nonet : refuse to fetch DTDs or entities over network
+	--nocompact : do not generate compact text nodes
+	--htmlout : output results as HTML
+	--nowrap : do not put HTML doc wrapper
+	--valid : validate the document in addition to std well-formed check
+	--postvalid : do a posteriori validation, i.e after parsing
+	--dtdvalid URL : do a posteriori validation against a given DTD
+	--dtdvalidfpi FPI : same but name the DTD with a Public Identifier
+	--quiet : be quiet when succeeded
+	--timing : print some timings
+	--output file or -o file: save to a given file
+	--repeat : repeat 100 times, for timing or profiling
+	--insert : ad-hoc test for valid insertions
+	--compress : turn on gzip compression of output
+	--html : use the HTML parser
+	--xmlout : force to use the XML serializer when using --html
+	--nodefdtd : do not default HTML doctype
+	--push : use the push mode of the parser
+	--pushsmall : use the push mode of the parser using tiny increments
+	--memory : parse from memory
+	--maxmem nbbytes : limits memory allocation to nbbytes bytes
+	--nowarning : do not emit warnings from parser/validator
+	--noblanks : drop (ignorable?) blanks spaces
+	--nocdata : replace cdata section with text nodes
+	--format : reformat/reindent the output
+	--encode encoding : output in the given encoding
+	--dropdtd : remove the DOCTYPE of the input docs
+	--pretty STYLE : pretty-print in a particular style
+	                 0 Do not pretty print
+	                 1 Format the XML content, as --format
+	                 2 Add whitespace inside tags, preserving content
+	--c14n : save in W3C canonical format v1.0 (with comments)
+	--c14n11 : save in W3C canonical format v1.1 (with comments)
+	--exc-c14n : save in W3C exclusive canonical format (with comments)
+	--nsclean : remove redundant namespace declarations
+	--testIO : test user I/O support
+	--catalogs : use SGML catalogs from $SGML_CATALOG_FILES
+	             otherwise XML Catalogs starting from
+	         file:///etc/xml/catalog are activated by default
+	--nocatalogs: deactivate all catalogs
+	--auto : generate a small doc on the fly
+	--xinclude : do XInclude processing
+	--noxincludenode : same but do not generate XInclude nodes
+	--nofixup-base-uris : do not fixup xml:base uris
+	--loaddtd : fetch external DTD
+	--dtdattr : loaddtd + populate the tree with inherited attributes
+	--stream : use the streaming interface to process very large files
+	--walker : create a reader and walk though the resulting doc
+	--pattern pattern_value : test the pattern support
+	--chkregister : verify the node registration code
+	--relaxng schema : do RelaxNG validation against the schema
+	--schema schema : do validation against the WXS schema
+	--schematron schema : do validation against a schematron
+	--sax1: use the old SAX1 interfaces for processing
+	--sax: do not build a tree but work just at the SAX level
+	--oldxml10: use XML-1.0 parsing rules before the 5th edition
+	--xpath expr: evaluate the XPath expression, imply --noout
+
+Libxml project home page: https://gitlab.gnome.org/GNOME/libxml2
+#+end_example
+
+** [[http://xmlstar.sourceforge.net/][XML Starlet]]
+#+begin_src bash :results output
+xmlstarlet 2>&1
+#+end_src
+
+#+RESULTS:
+#+begin_example
 XMLStarlet Toolkit: Command line utilities for XML
-Usage: xml [<options>] <command> [<cmd-options>]
+Usage: xmlstarlet [<options>] <command> [<cmd-options>]
 where <command> is one of:
   ed    (or edit)      - Edit/Update XML document(s)
   sel   (or select)    - Select data or query XML document(s) (XPATH, etc)
@@ -88,11 +127,11 @@ where <command> is one of:
 Wherever file name mentioned in command help it is assumed
 that URL can be used instead as well.
 
-Type: xml <command> --help <ENTER> for command help
+Type: xmlstarlet <command> --help <ENTER> for command help
 
 XMLStarlet is a command line toolkit to query/edit/check/transform
 XML documents (for more information see http://xmlstar.sourceforge.net/)
-:END:
+#+end_example
 
 *** element / structure
 :usage:
@@ -329,24 +368,180 @@ xml val -e -d ./test.dtd ./mytest.xml
 xml val -e -s ./test.xsd ./mytest.xml
 #+end_src
 
-** [[https://relaxng.org/jclark/trang-manual.html][Trang]]                                        :schema:
-trang [input.xmls] output.xsd
-
-** [[https://github.com/tefra/xsdata-plantuml][xsdata plantuml]]
-xsdata samples/order.xsd --output plantuml --package uml_gen
-
-** [[http://saxon.sourceforge.net/][Saxon]]
-
-** xmllint
-
 ** XML::Twig
-
 https://www.systutorials.com/docs/linux/man/1-xml_split/
 https://www.systutorials.com/docs/linux/man/1-xml_grep/
+
+#+begin_src bash :results output
+xml_grep
+#+end_src
+
+#+RESULTS:
+#+begin_example
+Options:
+    --help
+        brief help message
+
+    --man
+        full documentation
+
+    --Version
+        display the tool version
+
+    --root <cond>
+        look for and return xml chunks matching <cond>
+
+        if neither "--root" nor "--file" are used then the element(s) that
+        trigger the "--cond" option is (are) used. If "--cond" is not used
+        then all elements matching the <cond> are returned
+
+        several "--root" can be provided
+
+    --cond <cond>
+        return the chunks (or file names) only if they contain elements
+        matching <cond>
+
+        several "--cond" can be provided (in which case they are OR'ed)
+
+    --files
+        return only file names (do not generate an XML output)
+
+        usage of this option precludes using any of the options that define
+        the XML output: "--roots", "--encoding", "--wrap", "--group_by_file"
+        or "--pretty_print"
+
+    --count
+        return only the number of matches in each file
+
+        usage of this option precludes using any of the options that define
+        the XML output: "--roots", "--encoding", "--wrap", "--group_by_file"
+        or "--pretty_print"
+
+    --strict
+        without this option parsing errors are reported to STDOUT and the
+        file skipped
+
+    --date
+        when on (by default) the wrapping element get a "date" attribute
+        that gives the date the tool was run.
+
+        with "--nodate" this attribute is not added, which can be useful if
+        you need to compare 2 runs.
+
+    --encoding <enc>
+        encoding of the xml output (utf-8 by default)
+
+    --nb_results <nb>
+        output only <nb> results
+
+    --by_file
+        output only <nb> results by file
+
+    --wrap <tag>
+        wrap the xml result in the provided tag (defaults to 'xml_grep')
+
+        If wrap is set to an empty string ("--wrap ''") then the xml result
+        is not wrapped at all.
+
+    --nowrap
+        same as using "--wrap ''": the xml result is not wrapped.
+
+    --descr <string>
+        attributes of the wrap tag (defaults to "version="<VERSION>"
+        date="<date>"")
+
+    --group_by_file <optional_tag>
+        wrap results for each files into a separate element. By default that
+        element is named "file". It has an attribute named "filename" that
+        gives the name of the file.
+
+        the short version of this option is -g
+
+    --exclude <condition>
+        same as using "-v" in grep: the elements that match the condition
+        are excluded from the result, the input file(s) is (are) otherwise
+        unchanged
+
+        the short form of this option is -v
+
+    --pretty_print <optional_style>
+        pretty print the output using XML::Twig styles ('"indented"',
+        '"record"' or '"record_c"' are probably what you are looking for)
+
+        if the option is used but no style is given then '"indented"' is
+        used
+
+        short form for this argument is -s
+
+    --text_only
+        Displays the text of the results, one by line.
+
+    --html
+        Allow HTML input, files are converted using HTML::TreeBuilder
+
+    --Tidy
+        Allow HTML input, files are converted using HTML::Tidy
+
+  Condition Syntax:
+    <cond> is an XPath-like expression as allowed by XML::Twig to trigger
+    handlers.
+
+    examples: 'para' 'para[@compact="compact"]' '*[@urgent]'
+    '*[@urgent="1"]' 'para[string()="WARNING"]'
+
+    see XML::Twig for a more complete description of the <cond> syntax
+
+    options are processed by Getopt::Long so they can start with '-' or '--'
+    and can be abbreviated ("-r" instead of "--root" for example)
+
+#+end_example
 
 #+begin_src bash
 xml_grep --pretty_print indented --cond //www --cond [@mdate=~/2020-..-../] ./dblp-2023-10-01-07.xml 2>/dev/null
 xml_grep --nb_results 4 --pretty_print indented --cond "//www/author[@string=~ /^Sebastian/]" ./dblp-2023-10-01-06.xml
 xml_grep --nb_results 4 --pretty_print indented --root //www --root //inproceedings --cond pages ./dblp-2023-10-01-06.xml > results.xml
 xml_grep --nb_results 4 --pretty_print indented --root "/*/*" --cond "author[string()=~/^Seb/]" ./dblp-2023-10-01-06.xml > results.xml
+#+end_src
+** [[https://github.com/tefra/xsdata-plantuml][xsdata plantuml]]
+xsdata samples/order.xsd --output plantuml --package uml_gen
+
+* Topics
+** XPath                                        :query_language:
+#+NAME: Example Code
+#+begin_src xpath :results output
+# display the last names of all people in the doc
+//person/@last-name
+
+# get the 2nd person node
+/people/person[2]
+
+# get all the person nodes that have addresses in denver
+//person[address/@city='denver']
+
+# get all the addresses that have "south" in the street name
+//address[contains(@street, 'south')]
+
+# reject certain nodes:
+//(* except script)
+//*[not(self::script)]
+
+# Extract an attribute value:
+//a/extract(@href, '.*')
+#+end_src
+
+#+begin_src xpath
+# Axes
+ancestor
+ancestor-or-self
+attribute / @
+child
+descendant
+descendantor-self
+following
+following-sibling
+parent
+preceding
+preceding-sibling
+self / .
+
 #+end_src

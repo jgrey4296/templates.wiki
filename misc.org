@@ -1,41 +1,25 @@
 #+TITLE: Misc
 
 * Main
-** Curl
-https://tecnoysoft.com/en/how-to-obtain-the-real-url-behind-a-shortened-url-using-curl/
-** Find
+** Find                                           :filesystem:
 To find files, but not search .git directories:
 #+begin_src bash
 find ? -type f -a -not -name "DS_Store" -print -o -type d -name ".git" -prune
 #+end_src
-** lskq
-for checking file watchers
-** mbsync and mu
-https://isync.sourceforge.io/mbsync.html
-https://wiredspace.de/blog/mbsync/
-https://www.gnu.org/software/mailutils/manual/index.html.
-https://brian-thompson.medium.com/setting-up-isync-mbsync-on-linux-e9fe10c692c0
-https://www.ict4g.net/adolfo/notes/emacs/reading-imap-mail-with-emacs.html
-https://wiki.archlinux.org/title/Isync
+** hexyl
 
-#+NAME: mu init
-#+begin_src bash :results output
-mu init --maildir ~/.mail --my-address {address}
-mu index
-#+end_src
-** Man
+** jq
+https://jqlang.github.io/jq/
+
+** lskq                                           :filesystem:
+for checking file watchers
+** Man                                            :documentationjk:
 adding MANPATH adds a custom location
 
 Pandoc creates man pages from markdown:
 `pandoc ms.1.md -s -t man -o ms.1`
 
 Man expects pages to be gzipped
-** Network
-*** Bandwhich
-https://github.com/imsnif/bandwhich
-
-*** Sniffer
-https://github.com/chenjiandongx/sniffer
 ** Performance
 *** top
 https://gitlab.com/procps-ng/procps
@@ -46,11 +30,24 @@ https://github.com/aristocratos/btop
 *** htop
 https://htop.dev/
 
-** Supercollider
-sclang
-scsynth
-** Unison
-https://www.unison-lang.org/learn/tour/
-
-
+** ripgrep
+https://learnbyexample.github.io/learn_gnugrep_ripgrep/
 * Links
+* Shells
+** Bash
+https://github.com/bahamas10/bash-style-guide
+[[https://stackoverflow.com/questions/5917576/][line length sorting]]
+
+#+begin_src bash
+cat testfile | awk '{ print length, $0 }' | sort -n | cut -d" " -f2-
+#+end_src
+
+:redired_stderr:
+cmd 2> filename     # stderr to filename
+cmd > filename 2>&1 # stdout to file, stderr to where stdout goes
+cmd 2>&1 > filename # stdout to copy of stdout, stdout to filename
+
+:END:
+
+** Nushell
+https://www.nushell.sh/book/

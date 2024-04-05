@@ -1,28 +1,6 @@
 #+title: GUI Programs
 
-* toc :toc:
-- [[#main][Main]]
-  - [[#firefox][Firefox]]
-  - [[#godot][Godot]]
-  - [[#tmux][TMux]]
-
 * Main
-** Firefox
-Get to configs with about:config
-"reader.parse-on-load.force-enabled" for reader view force
-"print.always_print_silent" for saving as pdf without a dialog
-
-Set: browser.bookmarks.editDialog.firstEditField
-to: tagsField
-for a better bookmarking default
-
-[Netscape bookmark file format](https://msdn.microsoft.com/en-us/library/aa753582(v=vs.85).aspx).
-
-https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly
-
-https://www.selenium.dev/documentation/
-https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions
-
 ** Godot
 [[https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html][godot docs]]
 Godot Engine v3.4.4.stable.official.419e713a2 - https://godotengine.org
@@ -110,7 +88,3 @@ https://developer.android.com/games/engines/godot/godot-export
 
 also see keytool
 
-** TMux
-https://github.com/tmux/tmux/wiki/Getting-Started
-https://www.howtogeek.com/671422/how-to-use-tmux-on-linux-and-why-its-better-than-screen/
-https://tmux.github.io/

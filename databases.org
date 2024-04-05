@@ -1,10 +1,5 @@
 #+title: Database notes
 
-* toc :toc:
-- [[#main][Main]]
-  - [[#postgresql][Postgresql]]
-  - [[#sqlite-3][Sqlite 3]]
-
 * Main
 ** Postgresql
 https://stackoverflow.com/questions/6148421/

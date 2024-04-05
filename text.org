@@ -1,18 +1,6 @@
 #+title: Text Formats and processors
-* toc :toc:
-- [[#main][Main]]
-  - [[#awk][Awk]]
-  - [[#bibtex][Bibtex]]
-  - [[#difftastic][Difftastic]]
-  - [[#github-pages--jekyll][Github Pages / Jekyll]]
-  - [[#latex][Latex]]
-  - [[#markdown][Markdown]]
-  - [[#pandoc][Pandoc]]
-  - [[#rst--sphinx][RST / Sphinx]]
-  - [[#sed][Sed]]
-  - [[#wordnet][Wordnet]]
 
-* Main
+* Tools
 ** Awk
 https://en.m.wikibooks.org/wiki/An_Awk_Primer/Awk_Command-Line_Examples
 
@@ -28,10 +16,24 @@ gawk -i inplace '/if __name__ / {print "##-- ifmain" } {print $0} ENDFILE {print
 #+end_src awk
 
 ** Bibtex
-*** bibtex2html
 http://www.lri.fr/~filliatr/bibtex2html/
-#+NAME:
-#+begin_src text :results output
+
+#+NAME: bibtex
+#+begin_src bash :results output
+bibtex --help
+#+end_src
+
+*** bibtex2html
+https://www.lri.fr/~filliatr/bibtex2html/
+https://github.com/backtracking/bibtex2html
+
+#+begin_src bash :results output
+	bibtex2html --help
+#+end_src
+
+#+RESULTS:
+#+begin_example
+
 Usage: bibtex2html <options> [filename]
   -s style   BibTeX style (plain, alpha, ...)
   -c command BibTeX command (otherwise bibtex is searched in your path)
@@ -99,18 +101,10 @@ Usage: bibtex2html <options> [filename]
   -v         print version and exit
 
 On-line documentation at http://www.lri.fr/~filliatr/bibtex2html/
-#+end_src
+
+#+end_example
 
 ** [[https://difftastic.wilfred.me.uk/introduction.html][Difftastic]]
-
-** Github Pages / Jekyll                        :web:
-https://docs.github.com/en/pages
-https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
-https://jekyllrb.com/docs/
-http://jmcglone.com/guides/github-pages/
-https://jekyllrb.com/docs/posts/
-https://simpleit.rocks/ruby/jekyll/jekyll-basic-concepts/
-
 ** Latex
 *** tlmgr
 to call bibtex, specify *local* aux file
@@ -250,3 +244,15 @@ case Invariant:
     -grepr		List of Compound Words
     -over		Overview of Senses
     #+end_src
+** vim
+http://spacevim.org/documentation/
+
+http://www.openvim.com/
+
+http://www.tuxfiles.org/linuxhelp/vimcheat.html
+
+https://betterprogramming.pub/50-vim-mode-tips-for-ide-users-f7b525a794b3
+
+https://medium.com/@peterxjang/how-to-learn-vim-a-four-week-plan-cd8b376a9b85
+
+https://www.andrewt.net/blog/vim/index.html

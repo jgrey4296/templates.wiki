@@ -1,18 +1,267 @@
-#+title: Build Systems
+#+TITLE: Programming Tools
 
-* Main
-** C
-*** Make                                          :cli:
+* Languages
+
+** Supercollider                                  :audio:
+https://supercollider.github.io/
+http://doc.sccode.org/Browse.html#Language
+
+#+NAME: sclang
+#+begin_src bash :results output
+sclang -h
+#+end_src
+
+#+RESULTS: sclang
+#+begin_example
+Usage:
+   sclang [options] [file..] [-]
+
+Options:
+   -v                             Print supercollider version and exit
+   -d <path>                      Set runtime directory
+   -D                             Enter daemon mode (no input)
+   -g <memory-growth>[km]         Set heap growth (default 256k)
+   -h                             Display this message and exit
+   -l <path>                      Set library configuration file
+   -m <memory-space>[km]          Set initial heap size (default 2m)
+   -r                             Call Main.run on startup
+   -s                             Call Main.stop on shutdown
+   -u <network-port-number>       Set UDP listening port (default 57120)
+   -i <ide-name>                  Specify IDE name (for enabling IDE-specific class code, default "none")
+   -a                             Standalone mode (exclude SCClassLibrary and user and system Extensions folders from search path)
+#+end_example
+
+#+NAME: scsynth
+#+begin_src bash :results output
+scsynth -h
+#+end_src
+
+#+RESULTS: scsynth
+#+begin_example
+supercollider_synth  options:
+   -v print the supercollider version and exit
+   -u <udp-port-number>    a port number 0-65535
+   -t <tcp-port-number>    a port number 0-65535
+   -B <bind-to-address>
+          Bind the UDP or TCP socket to this address.
+          Default 127.0.0.1. Set to 0.0.0.0 to listen on all interfaces.
+   -c <number-of-control-bus-channels> (default 16384)
+   -a <number-of-audio-bus-channels>   (default 1024)
+   -i <number-of-input-bus-channels>   (default 8)
+   -o <number-of-output-bus-channels>  (default 8)
+   -z <block-size>                     (default 64)
+   -Z <hardware-buffer-size>           (default 0)
+   -S <hardware-sample-rate>           (default 0)
+   -b <number-of-sample-buffers>       (default 1024)
+   -n <max-number-of-nodes>            (default 1024)
+   -d <max-number-of-synth-defs>       (default 1024)
+   -m <real-time-memory-size>          (default 8192)
+   -w <number-of-wire-buffers>         (default 64)
+   -r <number-of-random-seeds>         (default 64)
+   -D <load synthdefs? 1 or 0>         (default 1)
+   -R <publish to Rendezvous? 1 or 0>  (default 1)
+   -l <max-logins>                     (default 64)
+          maximum number of named return addresses stored
+          also maximum number of tcp connections accepted
+   -p <session-password>
+          When using TCP, the session password must be the first command sent.
+          The default is no password.
+          UDP ports never require passwords, so for security use TCP.
+   -N <cmd-filename> <input-filename> <output-filename> <sample-rate> <header-format> <sample-format>
+   -L enable memory locking
+   -H <hardware-device-name>
+   -V <verbosity>
+          0 is normal behaviour.
+          -1 suppresses informational messages.
+          -2 suppresses informational and many error messages, as well as
+             messages from Poll.
+          The default is 0.
+   -U <ugen-plugins-path>
+          A list of paths separated by `:`.
+          If specified, standard paths are NOT searched for plugins.
+   -P <restricted-path>
+          if specified, prevents file-accessing OSC commands from
+          accessing files outside <restricted-path>.
+
+To quit, send a 'quit' command via UDP or TCP, or press ctrl-C.
+
+#+end_example
+
+** Unison
+https://www.unison-lang.org/learn/tour/
+
+* Misc Tools
+
+** GNU Global
+https://www.gnu.org/software/global/globaldoc_toc.html#Emacs-editor
+
+** Make                                           :cli:
 https://www.gnu.org/software/make/manual/make.html
 https://www.gnu.org/software/automake/manual/automake.html#Autotools-Introduction
 
-** dotnet
-https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/
+#+begin_src bash :results output
+	make --help
+#+end_src
 
+#+RESULTS:
+#+begin_example
+Usage: make [options] [target] ...
+Options:
+  -b, -m Ignored for compatibility.
+  -B, --always-make Unconditionally make all targets.
+  -C DIRECTORY, --directory=DIRECTORY
+                              Change to DIRECTORY before doing anything.
+  -d Print lots of debugging information.
+  --debug[=FLAGS] Print various types of debugging information.
+  -e, --environment-overrides
+                              Environment variables override makefiles.
+  -E STRING, --eval=STRING    Evaluate STRING as a makefile statement.
+  -f FILE, --file=FILE, --makefile=FILE
+
+                              Read FILE as a makefile.
+
+  -h, --help Print this message and exit.
+  -i, --ignore-errors         Ignore errors from recipes.
+  -I DIRECTORY, --include-dir=DIRECTORY
+                              Search DIRECTORY for included makefiles.
+  -j [N], --jobs[=N] Allow N jobs at once; infinite jobs with no arg.
+  -k, --keep-going Keep going when some targets can't be made.
+  -l [N], --load-average[=N], --max-load[=N]
+                              Don't start multiple jobs unless load is below N.
+  -L, --check-symlink-times Use the latest mtime between symlinks and target.
+  -n, --just-print, --dry-run, --recon
+                              Don't actually run any recipe; just print them.
+  -o FILE, --old-file=FILE, --assume-old=FILE
+                              Consider FILE to be very old and don't remake it.
+  -O[TYPE], --output-sync[=TYPE]
+                              Synchronize output of parallel jobs by TYPE.
+  -p, --print-data-base Print make's internal database.
+  -q, --question              Run no recipe; exit status says if up to date.
+  -r, --no-builtin-rules Disable the built-in implicit rules.
+  -R, --no-builtin-variables Disable the built-in variable settings.
+  -s, --silent, --quiet       Don't echo recipes.
+  --no-silent                 Echo recipes (disable --silent mode).
+  -S, --no-keep-going, --stop
+                              Turns off -k.
+  -t, --touch Touch targets instead of remaking them.
+  --trace                     Print tracing information.
+  -v, --version Print the version number of make and exit.
+  -w, --print-directory Print the current directory.
+  --no-print-directory Turn off -w, even if it was turned on implicitly.
+  -W FILE, --what-if=FILE, --new-file=FILE, --assume-new=FILE
+                              Consider FILE to be infinitely new.
+  --warn-undefined-variables Warn when an undefined variable is referenced.
+
+This program built for x86_64-pc-linux-gnu
+Report bugs to <bug-make@gnu.org>
+#+end_example
+
+* Topics
+** Compiling Aseprite from source               :asprite:
+  Follow the instructions to install google depot_tools, then skia.
+  The missing instruction is to *unset python3 and anaconda in the path*
+  as depot_tools, and the setup script for skia uses *python 2*.
+  after that, compilation is straight forward, making sure to target the
+  OSX version you are actually on.
+
+** Cookiecutter
+https://cookiecutter.readthedocs.io/en/2.2.3/README.html
+
+** Meson
+https://mesonbuild.com/
+
+** Nix
+https://nixos.org/manual/nix/stable/introduction.html
+
+** bumpver
+https://github.com/mbarkhau/bumpver
+
+** lsp
+https://emacs-lsp.github.io/lsp-mode/
+https://github.com/fredcamps/lsp-jedi
+https://microsoft.github.io/language-server-protocol/
+https://www.ncameron.org/blog/how-the-rls-works/
+
+** pre-commit
+https://pre-commit.com/#plugins
+
+* Links
+* Build Tools
+** dotnet
+https://learn.microsoft.com/en-gb/dotnet/core/tools/
+https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/
 https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/types/boxing-and-unboxing
 https://github.com/quozd/awesome-dotnet
 https://terminalroot.com/how-to-install-csharp-on-ubuntu-and-getting-started/
 
+#+begin_src bash :results output
+	dotnet --help
+#+end_src
+
+#+RESULTS:
+#+begin_example
+Usage: dotnet [runtime-options] [path-to-application] [arguments]
+
+Execute a .NET application.
+
+runtime-options:
+  --additionalprobingpath <path>   Path containing probing policy and assemblies to probe for.
+  --additional-deps <path>         Path to additional deps.json file.
+  --depsfile                       Path to <application>.deps.json file.
+  --fx-version <version>           Version of the installed Shared Framework to use to run the application.
+  --roll-forward <setting>         Roll forward to framework version  (LatestPatch, Minor, LatestMinor, Major, LatestMajor, Disable).
+  --runtimeconfig                  Path to <application>.runtimeconfig.json file.
+
+path-to-application:
+  The path to an application .dll file to execute.
+
+Usage: dotnet [sdk-options] [command] [command-options] [arguments]
+
+Execute a .NET SDK command.
+
+sdk-options:
+  -d|--diagnostics  Enable diagnostic output.
+  -h|--help         Show command line help.
+  --info            Display .NET information.
+  --list-runtimes   Display the installed runtimes.
+  --list-sdks       Display the installed SDKs.
+  --version         Display .NET SDK version in use.
+
+SDK commands:
+  add               Add a package or reference to a .NET project.
+  build             Build a .NET project.
+  build-server      Interact with servers started by a build.
+  clean             Clean build outputs of a .NET project.
+  format            Apply style preferences to a project or solution.
+  help              Show command line help.
+  list              List project references of a .NET project.
+  msbuild           Run Microsoft Build Engine (MSBuild) commands.
+  new               Create a new .NET project or file.
+  nuget             Provides additional NuGet commands.
+  pack              Create a NuGet package.
+  publish           Publish a .NET project for deployment.
+  remove            Remove a package or reference from a .NET project.
+  restore           Restore dependencies specified in a .NET project.
+  run               Build and run a .NET project output.
+  sdk               Manage .NET SDK installation.
+  sln               Modify Visual Studio solution files.
+  store             Store the specified assemblies in the runtime package store.
+  test              Run unit tests using the test runner specified in a .NET project.
+  tool              Install or manage tools that extend the .NET experience.
+  vstest            Run Microsoft Test Engine (VSTest) commands.
+  workload          Manage optional workloads.
+
+Additional commands from bundled tools:
+  dev-certs         Create and manage development certificates.
+  fsi               Start F# Interactive / execute F# scripts.
+  user-jwts         Manage JSON Web Tokens in development.
+  user-secrets      Manage development user secrets.
+  watch             Start a file watcher that runs a command when files change.
+
+Run 'dotnet [command] --help' for more information on a command.
+#+end_example
+
+*** Basic Usage
 #+NAME: dotnet-usage
 #+begin_src bash :results output
 dotnet --list-sdks
@@ -118,6 +367,12 @@ Commands:
 Use "dotnet nuget [command] --help" for more information about a command.
 
 #+end_example
+
+*** build v publish
+For .net < 3.0, build doesn't copy nuget packages, uses global.
+
+*** adding packages
+dotnet add [proj] package [package]
 
 ** Elixir / Erlang
 *** ASDF                                          :elixir:erlang:
@@ -244,10 +499,16 @@ The --help and --version options can be given instead of a task for usage and ve
 *** Rebar                                        :erlang:
 https://rebar3.org/docs/
 
+** Haskell
+*** Cabal
 ** Javascript
 *** Grunt
 https://gruntjs.com/getting-started
 http://adrianmejia.com/blog/2014/10/07/grunt-js-tutorial-from-beginner-to-ninja/
+
+#+begin_src bash :results output
+	grunt --help
+#+end_src
 
 **** tasks
 #+NAME: grunt tasks
@@ -338,7 +599,6 @@ Configuration fields: npm help 7 config
 npm@10.2.4 /snap/node/8284/lib/node_modules/npm
 #+end_example
 
-
 ** JVM
 *** Ant
 https://ant.apache.org/manual/index.html
@@ -394,14 +654,13 @@ keytool
 
 *** Sdkman!
 https://sdkman.io/
-
-#+NAME: subshell setup
-#+begin_src python :results output
-jvm!
-#+end_src
-
 available jdks: https://sdkman.io/jdks
 available sdks: https://sdkman.io/sdks
+
+#+NAME: subshell setup
+#+begin_src bash :results output
+jvm!
+#+end_src
 
 #+NAME: install an sdk
 #+begin_src bash :results output
@@ -426,14 +685,14 @@ sdk version
 
 Use '.sdkmanrc' files to setup local environments
 
-*** Sdkmanager                                    :android:java:
+**** Sdkmanager                                   :android:java:
 https://developer.android.com/tools/sdkmanager
 management of different jdks and android sdk's
 
-**** Linux Install
+***** Linux Install
 install straight from above link
 
-**** Mac Install
+***** Mac Install
 on mac, bootstrap with:
 brew install --cask android-studio
 brew install --cask android-commandlinetools
@@ -1018,11 +1277,18 @@ BUGS
 
 #+end_example
 
-
 ** Python
-*** Pypi
+*** Build
+https://build.pypa.io/en/latest/
+#+begin_src bash :results output
 python -m build ./
+#+end_src
+
+*** Twine
+#+begin_src bash :results output
 twine upload -u __token__ -p {password} ./dist/*
+#+end_src
+
 *** Conda                                         :python:
 https://conda.io/projects/conda/en/latest/user-guide/index.html
 *** Mamba
@@ -1057,34 +1323,282 @@ https://rust-lang.github.io/rustup/
 rustup component add rustfmt-preview rustfix clippy rust-analyzer rust-gdb
 #+end_src
 
-** Haskell
-*** Cabal
-* Misc
-** Compiling Aseprite from source               :asprite:
-  Follow the instructions to install google depot_tools, then skia.
-  The missing instruction is to *unset python3 and anaconda in the path*
-  as depot_tools, and the setup script for skia uses *python 2*.
-  after that, compilation is straight forward, making sure to target the
-  OSX version you are actually on.
+* Environment Management
+** dotnet
 
-** Cookiecutter
-https://cookiecutter.readthedocs.io/en/2.2.3/README.html
+#+NAME: dotnet-usage
+#+begin_src bash :results output
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet --help
+#+end_src
 
-** Meson
-https://mesonbuild.com/
+#+RESULTS: dotnet-usage
+#+begin_example
+7.0.115 [/usr/lib/dotnet/sdk]
+Microsoft.AspNetCore.App 7.0.15 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 7.0.15 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+Usage: dotnet [runtime-options] [path-to-application] [arguments]
 
-** Nix
-https://nixos.org/manual/nix/stable/introduction.html
+Execute a .NET application.
 
-** bumpver
-https://github.com/mbarkhau/bumpver
+runtime-options:
+  --additionalprobingpath <path>   Path containing probing policy and assemblies to probe for.
+  --additional-deps <path>         Path to additional deps.json file.
+  --depsfile                       Path to <application>.deps.json file.
+  --fx-version <version>           Version of the installed Shared Framework to use to run the application.
+  --roll-forward <setting>         Roll forward to framework version  (LatestPatch, Minor, LatestMinor, Major, LatestMajor, Disable).
+  --runtimeconfig                  Path to <application>.runtimeconfig.json file.
 
-** lsp
-https://emacs-lsp.github.io/lsp-mode/
-https://github.com/fredcamps/lsp-jedi
-https://microsoft.github.io/language-server-protocol/
-https://www.ncameron.org/blog/how-the-rls-works/
+path-to-application:
+  The path to an application .dll file to execute.
 
-** pre-commit
-https://pre-commit.com/#plugins
-* Links
+Usage: dotnet [sdk-options] [command] [command-options] [arguments]
+
+Execute a .NET SDK command.
+
+sdk-options:
+  -d|--diagnostics  Enable diagnostic output.
+  -h|--help         Show command line help.
+  --info            Display .NET information.
+  --list-runtimes   Display the installed runtimes.
+  --list-sdks       Display the installed SDKs.
+  --version         Display .NET SDK version in use.
+
+SDK commands:
+  add               Add a package or reference to a .NET project.
+  build             Build a .NET project.
+  build-server      Interact with servers started by a build.
+  clean             Clean build outputs of a .NET project.
+  format            Apply style preferences to a project or solution.
+  help              Show command line help.
+  list              List project references of a .NET project.
+  msbuild           Run Microsoft Build Engine (MSBuild) commands.
+  new               Create a new .NET project or file.
+  nuget             Provides additional NuGet commands.
+  pack              Create a NuGet package.
+  publish           Publish a .NET project for deployment.
+  remove            Remove a package or reference from a .NET project.
+  restore           Restore dependencies specified in a .NET project.
+  run               Build and run a .NET project output.
+  sdk               Manage .NET SDK installation.
+  sln               Modify Visual Studio solution files.
+  store             Store the specified assemblies in the runtime package store.
+  test              Run unit tests using the test runner specified in a .NET project.
+  tool              Install or manage tools that extend the .NET experience.
+  vstest            Run Microsoft Test Engine (VSTest) commands.
+  workload          Manage optional workloads.
+
+Additional commands from bundled tools:
+  dev-certs         Create and manage development certificates.
+  fsi               Start F# Interactive / execute F# scripts.
+  user-jwts         Manage JSON Web Tokens in development.
+  user-secrets      Manage development user secrets.
+  watch             Start a file watcher that runs a command when files change.
+
+Run 'dotnet [command] --help' for more information on a command.
+#+end_example
+
+#+NAME: nuget
+#+begin_src bash :results output
+dotnet nuget
+#+end_src
+
+#+RESULTS: nuget
+#+begin_example
+NuGet Command Line 6.4.2.32767
+
+Usage: dotnet nuget [options] [command]
+
+Options:
+  -h|--help  Show help information
+  --version  Show version information
+
+Commands:
+  add      Add a NuGet source.
+  delete   Deletes a package from the server.
+  disable  Disable a NuGet source.
+  enable   Enable a NuGet source.
+  list     List configured NuGet sources.
+  locals   Clears or lists local NuGet resources such as http requests cache, packages folder, plugin operations cache  or machine-wide global packages folder.
+  push     Pushes a package to the server and publishes it.
+  remove   Remove a NuGet source.
+  sign     Signs NuGet package(s) at <package-paths> with the specified certificate.
+  trust    Manage the trusted signers.
+  update   Update a NuGet source.
+  verify   Verifies a signed NuGet package.
+
+Use "dotnet nuget [command] --help" for more information about a command.
+
+#+end_example
+
+** elixir
+*** ASDF                                          :elixir:erlang:
+vms: https://github.com/asdf-vm/asdf
+
+https://samuelmullen.com/articles/customizing_elixirs_iex
+https://itnext.io/a-collection-of-tips-for-elixirs-interactive-shell-iex-bff5e177405b?gi=3b2000b5d04b
+https://subscription.packtpub.com/book/programming/9781784397517/5/ch05lvl1sec59/connecting-nodes
+
+#+NAME: asdf-usage
+#+begin_src bash :results output
+asdf --help
+#+end_src
+
+#+RESULTS: asdf-usage
+#+begin_example
+version: v0.13.1-fad23bc
+
+MANAGE PLUGINS
+asdf plugin add <name> [<git-url>]      Add a plugin from the plugin repo OR,
+                                        add a Git repo as a plugin by
+                                        specifying the name and repo url
+asdf plugin list [--urls] [--refs]      List installed plugins. Optionally show
+                                        git urls and git-ref
+asdf plugin list all                    List plugins registered on asdf-plugins
+                                        repository with URLs
+asdf plugin remove <name>               Remove plugin and package versions
+asdf plugin update <name> [<git-ref>]   Update a plugin to latest commit on
+                                        default branch or a particular git-ref
+asdf plugin update --all                Update all plugins to latest commit on
+                                        default branch
+
+MANAGE PACKAGES
+asdf current                            Display current version set or being
+                                        used for all packages
+asdf current <name>                     Display current version set or being
+                                        used for package
+asdf global <name> <version>            Set the package global version
+asdf global <name> latest[:<version>]   Set the package global version to the
+                                        latest provided version
+asdf help <name> [<version>]            Output documentation for plugin and tool
+asdf install                            Install all the package versions listed
+                                        in the .tool-versions file
+asdf install <name>                     Install one tool at the version
+                                        specified in the .tool-versions file
+asdf install <name> <version>           Install a specific version of a package
+asdf install <name> latest[:<version>]  Install the latest stable version of a
+                                        package, or with optional version,
+                                        install the latest stable version that
+                                        begins with the given string
+asdf latest <name> [<version>]          Show latest stable version of a package
+asdf latest --all                       Show latest stable version of all the
+                                        packages and if they are installed
+asdf list <name> [version]              List installed versions of a package and
+                                        optionally filter the versions
+asdf list all <name> [<version>]        List all versions of a package and
+                                        optionally filter the returned versions
+asdf local <name> <version>             Set the package local version
+asdf local <name> latest[:<version>]    Set the package local version to the
+                                        latest provided version
+asdf shell <name> <version>             Set the package version to
+                                        `ASDF_${LANG}_VERSION` in the current shell
+asdf uninstall <name> <version>         Remove a specific version of a package
+asdf where <name> [<version>]           Display install path for an installed
+                                        or current version
+asdf which <command>                    Display the path to an executable
+
+UTILS
+asdf exec <command> [args...]           Executes the command shim for current version
+asdf env <command> [util]               Runs util (default: `env`) inside the
+                                        environment used for command shim execution.
+asdf info                               Print OS, Shell and ASDF debug information.
+asdf reshim <name> <version>            Recreate shims for version of a package
+asdf shim-versions <command>            List the plugins and versions that
+                                        provide a command
+asdf update                             Update asdf to the latest stable release
+asdf update --head                      Update asdf to the latest on the master branch
+
+RESOURCES
+GitHub: https://github.com/asdf-vm/asdf
+Docs:   https://asdf-vm.com
+
+"Late but latest"
+-- Rajinikanth
+#+end_example
+
+#+NAME: Connecting
+#+begin_src bash :results output
+# Machine 1:
+iex --name node@192.168.1.15 --cookie test
+
+# Machine 2:
+iex --name node@192.168.1.68 --cookie test
+Node.connect :"node@192.168.1.15"
+Node.list
+#+end_src
+
+** jvm
+*** Sdkman!
+https://sdkman.io/
+
+#+NAME: subshell setup
+#+begin_src python :results output
+jvm!
+#+end_src
+
+available jdks: https://sdkman.io/jdks
+available sdks: https://sdkman.io/sdks
+
+#+NAME: install an sdk
+#+begin_src bash :results output
+sdk install java
+sdk install scala 3.3.3
+
+sdk uninstall scala
+#+end_src
+
+#+NAME: use a version
+#+begin_src python :results output
+sdk use scala 3.3.3
+sdk default scala 3.3.3
+#+end_src
+
+#+NAME: info
+#+begin_src python :results output
+sdk current
+sdk current java
+sdk version
+#+end_src
+
+Use '.sdkmanrc' files to setup local environments
+
+*** Sdkmanager                                    :android:java:
+https://developer.android.com/tools/sdkmanager
+management of different jdks and android sdk's
+
+**** Linux Install
+install straight from above link
+
+**** Mac Install
+on mac, bootstrap with:
+brew install --cask android-studio
+brew install --cask android-commandlinetools
+then use that sdkmanager to install actual sdks etc in $android_home
+add installed java versions using jenv,
+activate as necessary
+
+** python
+*** mamba
+*** conda
+*** poetry
+** rust
+*** rustup
+* Repls
+** haskell
+*** ghci
+** python
+*** ipython
+** kotlin
+*** kotlin
+** prolog
+*** swipl
+*** clingo
+** elixir
+*** iex
+** ai
+*** soar
+*** clips
+*** ceptre
+*** inform
+** supercollider

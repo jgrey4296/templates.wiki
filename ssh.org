@@ -1,6 +1,4 @@
 #+title: SSH
-* toc :toc:
-- [[#main][Main]]
 
 * Main
 [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh]]

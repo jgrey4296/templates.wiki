@@ -1,14 +1,6 @@
 #+title: Debuggers
 
-* toc :toc:
-- [[#main][Main]]
-  - [[#adb][ADB]]
-  - [[#gdb][GDB]]
-  - [[#lldb][LLDB]]
-  - [[#realgud][RealGUD]]
-
 * Main
-https://nick-otter.github.io/kernel/2020/11/25/how-to-debug-crashes-and-segfaults/
 ** ADB
 Tablet will periodically de-authorize adb,
 so re-pair with `adb pair`
@@ -76,3 +68,5 @@ https://kb.iu.edu/d/aqsy
 https://lldb.llvm.org/
 ** RealGUD
 https://github.com/realgud/realgud/
+* Links
+https://nick-otter.github.io/kernel/2020/11/25/how-to-debug-crashes-and-segfaults/
